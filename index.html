@@ -49,6 +49,111 @@ input,select,textarea{font-size:16px!important;max-width:100%;box-sizing:border-
 .qc{background:#fff;color:#111;border:2px solid #111;border-radius:14px;padding:18px;font-size:15px}.qc .hd{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #111;padding-bottom:10px;margin-bottom:10px}.qc img{height:46px}.qc table{width:100%;border-collapse:collapse}.qc td{padding:5px 0;border-bottom:1px solid #ddd;vertical-align:top}.qc td.r{text-align:right;white-space:nowrap;padding-left:8px}.qc .tt td{border:0;padding:2px 0}.qc .big td{font-weight:800;font-size:18px;border-top:2px solid #111;padding-top:6px}.qc .ft{margin-top:12px;font-size:13px;color:#444;text-align:center}
 .ql{display:flex;gap:6px;align-items:center;margin:6px 0}.ql input,.ql select{font-size:16px;padding:8px;border:1px solid #111;border-radius:10px;background:#f5f5f5;min-width:0}.ql .q{flex:0 0 58px}.ql .pr{flex:0 0 86px}.ql .gr{flex:1}.int{border:2px dashed #111;border-radius:10px;padding:8px;margin-top:8px;font-size:14px}.qst{font-size:12px;font-weight:800;padding:2px 8px;border-radius:20px;border:1px solid #111}.qst.Accepted{background:#111;color:#fff}.qst.Declined{color:#c00;border-color:#c00}.qst.Sent{background:#eee}
 #qdlg,#vdlg{max-height:92vh;overflow:auto}
+
+
+/* ---- v26 documents: shared professional Quote / Invoice design ---- */
+.docdlg{width:96%;max-width:880px;max-height:94vh;max-height:94dvh;overflow:auto;padding:10px}
+.docprev{overflow:hidden;border-radius:6px;box-shadow:0 6px 24px rgba(0,0,0,.35);background:#fff}
+.docprev .pg{transform-origin:0 0}
+.docseg{display:flex;border:2px solid #c98a3c;border-radius:12px;overflow:hidden;margin:0 0 8px}
+.docseg button{flex:1;border:0!important;border-radius:0!important;background:transparent!important;color:#f3e6d3!important;min-height:44px;font-weight:800;letter-spacing:.06em}
+.docseg button.on{background:#c98a3c!important;color:#1e120a!important}
+.docacts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+.docacts button{width:100%;padding:0 8px}
+@media (min-width:700px){.docacts{grid-template-columns:repeat(4,1fr)}}
+#docStage{position:fixed;left:-12000px;top:0;width:816px;pointer-events:none;z-index:-1}
+.pg{width:816px;height:1056px;background:#fff;color:#2a1a10;position:relative;overflow:hidden;font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:14.5px;line-height:1.45;-webkit-font-smoothing:antialiased}
+.pg *{color:inherit;box-sizing:border-box}
+.pg .pin{position:absolute;left:54px;right:54px;top:92px;bottom:92px;overflow:hidden}
+.pg .pgn{position:absolute;right:54px;bottom:24px;font-size:11px;color:#8a7560!important}
+.dh{display:table;width:100%;background:#3a2414;border-radius:10px;overflow:hidden;margin-bottom:22px}
+.dh .dl{background:#fff;padding:14px 22px 14px 16px;display:table-cell;vertical-align:middle;width:1%;white-space:nowrap;border-right:6px solid #c98a3c}
+.dh .dl img{height:84px;width:auto;display:block}
+.dh .dr{padding:14px 24px 14px 20px;text-align:right;color:#f6ead6!important;display:table-cell;vertical-align:middle}
+.dh .dt{font-family:Georgia,"Times New Roman",serif;font-size:38px;letter-spacing:.16em;font-weight:700;line-height:1;color:#f6ead6!important;margin-bottom:8px}
+.dh .dm{font-size:13.5px;line-height:1.55;color:#f0e0c8!important}
+.dh .dm b{color:#fff!important;font-weight:700}
+.dh .dm span{display:inline-block;min-width:92px;color:#d9b98a!important;text-align:right;margin-right:8px}
+.stamp{display:inline-block;margin-top:9px;padding:4px 14px;border:2.5px solid;border-radius:6px;font-weight:800;font-size:14px;letter-spacing:.14em;line-height:1.3}
+.stamp.due{border-color:#f08a6a;color:#ffb39c!important}
+.stamp.partial{border-color:#f0c060;color:#ffd98a!important}
+.stamp.paid{border-color:#7fd3a0;color:#a9ecc3!important}
+.stamp.draft{border-color:#cdbfae;color:#e8dccb!important}
+.stamp.sent{border-color:#8fc0ea;color:#b9dcfa!important}
+.stamp.accepted{border-color:#7fd3a0;color:#a9ecc3!important}
+.stamp.declined{border-color:#f08a6a;color:#ffb39c!important}
+.blk{display:flex;justify-content:space-between;gap:24px;margin:0 0 20px}
+.blk .col{flex:1;min-width:0}
+.blk .col.rt{text-align:right}
+.lbl{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8a5a2b!important;font-weight:800;margin-bottom:4px}
+.bn{font-size:19px;font-weight:700;color:#2a1a10!important}
+.bs{font-size:13.5px;color:#5d4936!important;white-space:pre-wrap}
+.pg table{width:100%;border-collapse:collapse}
+.pg thead th{background:#f3e9da;color:#3a2414!important;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;text-align:left;padding:9px 10px;border-top:2px solid #3a2414;border-bottom:2px solid #3a2414}
+.pg th.r,.pg td.r{text-align:right;white-space:nowrap}
+.pg th.c,.pg td.c{text-align:center;white-space:nowrap}
+.pg tbody td{padding:10px;border-bottom:1px solid #e6d9c6;vertical-align:top;color:#2a1a10!important}
+.pg tbody tr:nth-child(even) td{background:#fbf7f1}
+.tots{display:flex;justify-content:flex-end;margin-top:14px}
+.tots table{width:380px}
+.tots td{padding:6px 10px;border:0;color:#2a1a10!important}
+.tots td.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tots tr.tl td{border-top:2px solid #3a2414;font-weight:800;font-size:17px;padding-top:8px}
+.tots tr.ts td{border-top:1px solid #e0d0ba}
+.tots tr.bal td{background:#3a2414!important;color:#fff!important;font-weight:800;font-size:17px;padding:10px}
+.tots tr.bal.ok td{background:#1f6b43!important}
+.tots tr.dep td{font-weight:700;color:#6b3f17!important}
+.dnote{margin-top:18px;padding:12px 14px;background:#faf5ee;border-left:4px solid #c98a3c;border-radius:4px;white-space:pre-wrap;color:#3a2a1c!important;font-size:14px}
+.dnote .lbl{margin-bottom:3px}
+.tail{margin-top:22px}
+.msg{text-align:center;font-size:14.5px;color:#3a2a1c!important;padding:12px 16px;border-top:1px solid #e0d0ba;border-bottom:1px solid #e0d0ba}
+.msg.paidmsg{color:#1f6b43!important;font-weight:700}
+.pay{text-align:center;margin-top:12px;font-size:13.5px;color:#3a2a1c!important}
+.pay b{color:#8a5a2b!important;letter-spacing:.08em;text-transform:uppercase;font-size:11.5px;margin-right:6px}
+.biz{text-align:center;margin-top:8px;font-size:12.5px;color:#6b5642!important}
+.biz b{color:#3a2414!important}
+.pfoot{position:absolute;left:54px;right:54px;bottom:26px;border-top:2px solid #c98a3c;padding-top:8px;text-align:center;font-size:11.5px;color:#6b5642!important}
+.pfoot b{color:#3a2414!important}
+.phead{position:absolute;left:54px;right:54px;top:30px;display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #c98a3c;padding-bottom:8px;font-size:13px;color:#3a2414!important}
+.phead img{height:38px}
+#printRoot{display:none}
+@media print{
+ @page{size:letter;margin:0}
+ html,body{background:#fff!important;padding:0!important;margin:0!important;height:auto!important;overflow:visible!important}
+ body>*:not(#printRoot){display:none!important}
+ body>#printRoot{display:block!important;position:static!important}
+ #printRoot .pg{page-break-after:always;break-after:page;margin:0!important;transform:none!important;width:8.5in!important;height:10.9in!important}
+ #printRoot .pg:last-child{page-break-after:auto;break-after:auto}
+ #printRoot,#printRoot *{visibility:visible!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+}
+/* on-screen preview: same design, laid out for the phone (full-size Letter pages are used for PDF and Print) */
+.docprev .scr{width:auto;height:auto;overflow:visible;padding:14px 14px 16px;font-size:14px}
+.scr .dh{margin-bottom:14px;border-radius:8px}
+.scr .dh .dl{padding:8px 10px;border-right-width:4px}
+.scr .dh .dl img{height:54px}
+.scr .dh .dr{padding:9px 12px;min-width:0}
+.scr .dh .dt{font-size:25px;letter-spacing:.12em;margin-bottom:5px}
+.scr .dh .dm{font-size:12px;line-height:1.5}
+.scr .dh .dm span{min-width:0;margin-right:6px}
+.scr .stamp{font-size:11.5px;padding:2px 9px;margin-top:6px;border-width:2px}
+.scr .blk{margin-bottom:12px;gap:10px}
+.scr .bn{font-size:17px}
+.scr .bs{font-size:13px}
+.scr table.lines{table-layout:fixed}
+.scr table.lines th,.scr table.lines td{padding:7px 4px}
+.scr table.lines th{font-size:10.5px}
+.scr table.lines td:first-child{overflow-wrap:anywhere}
+.scr .tots{margin-top:10px}
+.scr .tots table{width:100%}
+.scr .tots td{padding:5px 6px}
+.scr .tots tr.tl td,.scr .tots tr.bal td{font-size:16px}
+.scr .dnote{margin-top:12px;font-size:13.5px}
+.scr .tail{margin-top:14px}
+.scr .msg{font-size:13.5px;padding:10px 6px}
+.scr .pay{font-size:13px;display:flex;flex-direction:column;gap:3px;align-items:center}.scr .pay b{margin-right:0}
+.scr .biz{font-size:12px;line-height:1.5}
+.scr .pgn{position:static;text-align:right;margin-top:6px}
+
 </style><style>/* bottom tab bar: matches Arpero Family */
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:60;margin:0!important;display:flex;gap:0!important;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid #e5e5ea;padding:6px 0 calc(4px + env(safe-area-inset-bottom))!important}
 nav.tabs button{flex:1;min-width:0;background:none!important;border:0!important;box-shadow:none!important;color:#8a8f98!important;padding:4px 0!important;margin:0;font-size:11px!important;font-weight:500;position:relative;border-radius:0!important;min-height:0;white-space:nowrap;font-family:-apple-system,system-ui,sans-serif}
@@ -87,7 +192,7 @@ select option{color:#111;background:#fff}
 .qc,.qc *{color:#111}.qc{background:#fff!important} /* quote stays print-white for sharing */
 .bsr button{min-width:32px!important;width:32px;min-height:32px!important;padding:2px!important;flex:none;font-size:14px}
 .qc .ist{display:inline-block;margin-top:4px;padding:3px 10px;border-radius:999px;font-weight:700;font-size:13px;border:2px solid #111}.qc .ist.pd{background:#d9f2e1!important;border-color:#2e8b57;color:#1d5e3a!important}.qc .ist.du{background:#fde2dd!important;border-color:#c0392b;color:#8e2a1f!important}.qc th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#555!important;border-bottom:2px solid #111;padding:4px 0}.qc th.r,.qc td.c{text-align:right}.qc th.r,.qc td.r{padding-left:10px}.qc .sub,.qc .ft{color:#555!important}
-@media print{body *{visibility:hidden!important}#ivEl,#ivEl *,#balEl,#balEl *{visibility:visible!important}#ivEl{position:fixed;left:0;top:0;width:100%;border:none}dialog#idlg{position:static;border:none;box-shadow:none;background:#fff}}
+/* print rules for documents are in the v26 document styles below */
 .plan{border:1px solid rgba(255,255,255,.4)!important;border-radius:14px}
 .fab{background:rgba(201,138,60,.9)!important;color:#1e120a!important}
 nav.tabs{left:12px!important;right:12px!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;border-radius:26px;background:rgba(30,20,12,.82)!important;border:1px solid rgba(255,255,255,.28)!important;box-shadow:0 10px 30px rgba(0,0,0,.35);padding:6px 4px!important}
@@ -99,6 +204,7 @@ body{padding-bottom:calc(110px + env(safe-area-inset-bottom))!important}.fab{bot
 nav.tabs{background:rgba(35,24,16,.55)!important;-webkit-backdrop-filter:blur(24px) saturate(170%)!important;backdrop-filter:blur(24px) saturate(170%)!important}
 button:not(nav button){-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}}
 </style></head><body>
+<div id="docStage" aria-hidden="true"></div><div id="printRoot"></div>
 <header style="display:flex;align-items:center;gap:12px;margin:14px 0 6px"><img src="logo.png?v=2" alt="Arpero Woodworks" style="height:56px;background:#fff;border-radius:10px;padding:4px 8px"><h1 style="margin:0">Arpero Shop</h1><span id="syPill" class="qst" style="margin-left:auto" onclick="syncBox.scrollIntoView({behavior:'smooth'})">Signed out</span></header>
 <div class="hud" id="hud"></div><div class="tot" id="totEl"></div><div class="focus" id="focusEl"></div>
 <nav class="tabs" id="tabbar"><button id="tP" class="on" onclick="tab('p')"><svg class="tic" viewBox="0 0 24 24"><path d="M14.5 4.5 19.5 9.5 10 19H5v-5z"/><path d="m12.5 6.5 5 5"/></svg><span>Projects</span></button><button id="tL" onclick="tab('l')"><svg class="tic" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg><span>Log</span></button><button id="tM" onclick="tab('m')"><svg class="tic" viewBox="0 0 24 24"><path d="M3.5 8 12 3.5 20.5 8v8L12 20.5 3.5 16z"/><path d="M3.5 8 12 12.5 20.5 8M12 12.5v8"/></svg><span>Stock</span><span id="mCnt"></span></button><button id="tY" onclick="tab('y')"><svg class="tic" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>Layout</span></button><button id="tQ" onclick="tab('q')"><svg class="tic" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14.5 3v4.5H19M9.5 12h6M9.5 16h6"/></svg><span>Quotes</span></button><button id="tI" onclick="tab('i')"><svg class="tic" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span>Invoices</span></button><button id="tS" onclick="tab('s')"><svg class="tic" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span>Ship</span></button><button id="tC" onclick="tab('c')"><svg class="tic" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Calendar</span></button></nav>
@@ -196,8 +302,8 @@ button:not(nav button){-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(1
 <label>Owner money put in<input id="balOwner" type="number" step="0.01" inputmode="decimal" oninput="balSet()"></label>
 <h3>Tools &amp; equipment</h3><div id="balEq"></div><button onclick="balAdd('equip')">＋ Tool / equipment</button>
 <h3>Liabilities (credit cards, loans, tool financing)</h3><div id="balLi"></div><button onclick="balAdd('liab')">＋ Liability</button></details></dialog>
-<dialog id="idlg"><div id="iCard"></div><div class="row" style="margin-top:10px"><button class="p" onclick="shareI()" id="iShr">Share PDF</button><button onclick="dlI()">Download PDF</button><button onclick="printI()">Print</button><button onclick="copyI()">Copy text</button><button onclick="toggleI()" id="iTog">Mark paid</button><button onclick="idlg.close()">Close</button></div></dialog>
-<dialog id="vdlg"><div id="qCard"></div><div class="row" style="margin-top:10px"><button class="p" onclick="shareQ()">Share</button><button onclick="emailQ()">Email quote</button><button onclick="copyQ()">Copy text</button><button onclick="vdlg.close()">Close</button></div></dialog>
+
+<dialog id="vdlg" class="docdlg"><div id="qCard"></div></dialog>
 <dialog id="chdlg"><div class="name">Use cloud data or this device's data?</div><div class="sub" id="chInfo"></div>
 <div class="row" style="margin-top:10px"><button id="chCloud" onclick="chdlg.close('cloud')">Use cloud data</button><button id="chLocal" onclick="chdlg.close('local')">Use this device</button></div></dialog>
 <script>
@@ -221,7 +327,7 @@ const days=d=>d?Math.round((new Date(d+'T00:00')-new Date(TODAY()+'T00:00'))/864
 const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function bump(){const t=TODAY();if(S.last===t)return;const y=new Date();y.setDate(y.getDate()-1);const ys=y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0');S.streak=S.last===ys?S.streak+1:1;S.last=t}
 function setPct(id,v){const p=S.projects.find(x=>x.id==id);v=Math.max(0,Math.min(100,+v));if(v>p.maxPct){S.xp+=v-p.maxPct;p.maxPct=v;bump()}p.pct=v;if(v===100&&!p.done)return finish(id);save();R()}
-function finish(id){const p=S.projects.find(x=>x.id==id);if(p.maxPct<100){S.xp+=100-p.maxPct;p.maxPct=100}p.pct=100;p.done=true;p.doneOn=TODAY();let b=50;const dl=days(p.due);if(p.due&&dl>=0)b+=25;S.xp+=b;bump();save();R();party('+'+b+' XP bonus! '+p.name+' done 🎉')}
+function finish(id){const p=S.projects.find(x=>x.id==id);if(p.maxPct<100){S.xp+=100-p.maxPct;p.maxPct=100}p.pct=100;p.done=true;p.doneOn=TODAY();let b=50;const dl=days(p.due);if(p.due&&dl>=0)b+=25;S.xp+=b;bump();save();R();party('+'+b+' XP bonus! '+p.name+' done 🎉');setTimeout(()=>autoInvoice(S.projects.find(x=>x.id==id)),2400)}
 function party(msg){const c=['#ffd27a','#c98a3c','#9fd88a','#ff6b5b','#7ac6ff'];for(let i=0;i<70;i++){const e=document.createElement('i');e.className='cf';e.style.left=Math.random()*100+'vw';e.style.background=c[i%5];e.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),2600)}const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
 function card(p){const d=days(p.due),red=d!==null&&d<=2&&!p.done;
 const dt=p.done?'✅ '+p.doneOn:d===null?'No date':d<0?(-d)+'d overdue':d===0?'Due today':d+'d left';
@@ -229,9 +335,9 @@ const idle=p.cat==='shop'&&p.pct===0;
 return `<div class="card"><div class="top"><div><div class="name">${esc(p.name)}</div><div class="sub">${esc(p.customer)}${p.due?' · '+p.due:''}</div></div><div class="due ${red?'red':'ok'}">${idle?'Waiting for order':dt}</div></div>
 ${p.ship?`<span class="tag">📦 ${esc(p.ship)}</span>`:''}${p.notes?`<div class="notes">${esc(p.notes)}</div>`:''}
 ${moneyHTML(p)}${payHTML(p)}${bsHTML(p)}${muHTML(p)}<div class="bar"><i style="width:${p.pct}%"></i><span>${p.pct}%</span></div>
-${p.done?`<div class="row"><button onclick="reopen('${p.id}')">Reopen</button><button onclick="costs('${p.id}')">💲 Costs</button><button onclick="invP('${p.id}')">🧾 Invoice</button><button onclick="mats('${p.id}')">🪵 Materials</button><button onclick="bsOpen('${p.id}')">📋 Steps</button><button class="d" onclick="del('${p.id}')">Delete</button></div>`:
+${p.done?`<div class="row"><button onclick="reopen('${p.id}')">Reopen</button><button onclick="costs('${p.id}')">💲 Costs</button><button onclick="quoteFromProject('${p.id}')">📄 Quote</button><button onclick="invP('${p.id}')">🧾 Invoice</button><button onclick="mats('${p.id}')">🪵 Materials</button><button onclick="bsOpen('${p.id}')">📋 Steps</button><button class="d" onclick="del('${p.id}')">Delete</button></div>`:
 `<input type="range" min="0" max="100" step="5" value="${p.pct}" onchange="setPct('${p.id}',this.value)">
-<div class="row"><button onclick="setPct('${p.id}',${p.pct-10})">−10%</button><button onclick="setPct('${p.id}',${p.pct+10})">+10%</button><button class="p" onclick="finish('${p.id}')">Done ✓</button><button onclick="edit('${p.id}')">Edit</button><button onclick="costs('${p.id}')">💲 Costs</button><button onclick="invP('${p.id}')">🧾 Invoice</button><button onclick="mats('${p.id}')">🪵 Materials</button><button onclick="bsOpen('${p.id}')">📋 Steps</button><button class="d" onclick="del('${p.id}')">🗑</button></div>`}</div>`}
+<div class="row"><button onclick="setPct('${p.id}',${p.pct-10})">−10%</button><button onclick="setPct('${p.id}',${p.pct+10})">+10%</button><button class="p" onclick="finish('${p.id}')">Done ✓</button><button onclick="edit('${p.id}')">Edit</button><button onclick="costs('${p.id}')">💲 Costs</button><button onclick="quoteFromProject('${p.id}')">📄 Quote</button><button onclick="invP('${p.id}')">🧾 Invoice</button><button onclick="mats('${p.id}')">🪵 Materials</button><button onclick="bsOpen('${p.id}')">📋 Steps</button><button class="d" onclick="del('${p.id}')">🗑</button></div>`}</div>`}
 const byDue=(a,b)=>(a.due||'9999')<(b.due||'9999')?-1:(a.due||'9999')>(b.due||'9999')?1:0;
 function R(){totals();const i=lvl(S.xp),cur=LV[i][0],nx=LV[i+1]?LV[i+1][0]:cur,pc=nx>cur?(S.xp-cur)/(nx-cur)*100:100;
 const live=S.streak&&(S.last===TODAY()||days(S.last)===-1)?S.streak:0;
@@ -353,60 +459,166 @@ let qid=null;function editQ(id){qid=id||null;const q=S.quotes.find(x=>x.id===id)
 qCust.value=q.customer||'';qCon.value=q.contact||'';qDisc.value=q.disc||'';qDT.value=q.discT||'%';qDep.value=q.dep==null?50:q.dep;qVal.value=q.valid||'';qTax.checked=!!q.tax;qNotes.value=q.notes||'';qSt.value=q.status||'Draft';qXc.value=q.xcost||'';
 qItems.innerHTML='';qCus.innerHTML='';qMats.innerHTML='';(q.items.length?q.items:id?[]:[{qty:1}]).forEach(qItemRow);q.custom.forEach(qCusRow);(q.mats||[]).forEach(m=>S.materials.length&&qMatRow(m));qUp();qdlg.showModal()}
 qf.oninput=qf.onchange=qUp;
-qdlg.addEventListener('close',()=>{if(qdlg.returnValue!=='save')return;const q=qRead();if(!q.customer)return;if(qid)Object.assign(S.quotes.find(x=>x.id===qid),q);else{q.id=Math.random().toString(36).slice(2);q.num=(S.quotes.reduce((a,x)=>Math.max(a,x.num||0),1000))+1;q.date=TODAY();S.quotes.push(q)}save();renderQ();const qq=qid?S.quotes.find(x=>x.id===qid):q;if(qq.status==='Accepted'&&!qq.projectId)convQ(qq.id)});
+qdlg.addEventListener('close',()=>{if(qdlg.returnValue!=='save')return;const q=qRead();if(!q.customer)return;if(qid)Object.assign(S.quotes.find(x=>x.id===qid),q);else{q.id=Math.random().toString(36).slice(2);q.num=(S.quotes.reduce((a,x)=>Math.max(a,x.num||0),1000))+1;q.date=TODAY();S.quotes.push(q)}save();renderQ();const qq=qid?S.quotes.find(x=>x.id===qid):q;if(qq.status==='Accepted')convQ(qq.id)});
 function renderQ(){qList.innerHTML=S.quotes.slice().reverse().map(q=>{const c=qCalc(q);return`<div class="card"><div class="top"><div><div class="name">#${q.num} · ${esc(q.customer)}</div><div class="sub">${fd(q.date)} · valid to ${fd(q.valid)}</div></div><span class="qst ${q.status}">${q.status}</span></div>
 <div class="money"><span>Total <b>${$$(c.total)}</b></span><span>Deposit <b>${$$(c.dep)}</b></span><span class="sub">Profit ${$$(c.profit)} (you only)</span></div>
 <div class="row"><button class="p" onclick="viewQ('${q.id}')">View / Share</button><button onclick="editQ('${q.id}')">Edit</button><button onclick="invQ('${q.id}')">🧾 Invoice</button>${q.status==='Draft'||q.status==='Sent'?`<button onclick="acceptQ('${q.id}')">✓ Mark accepted</button>`:''}${q.projectId?'<span class="sub">✓ Project made</span>':q.status==='Accepted'?`<button onclick="convQ('${q.id}')">→ Project</button>`:''}<button class="d" onclick="delQ('${q.id}')">🗑</button></div></div>`}).join('')||'<div class="sub" style="margin-top:10px">No quotes yet. Tap ＋ New quote to price a job for a customer.</div>'}
 function delQ(id){if(confirm('Delete this quote?')){S.quotes=S.quotes.filter(q=>q.id!==id);save();renderQ()}}
 let vq=null;const lineNm=i=>i.name.replace(' — ',' (')+(i.name.includes(' — ')?')':'');
-function viewQ(id){const q=vq=S.quotes.find(x=>x.id===id),c=qCalc(q);
-qCard.innerHTML=`<div class="qc" id="qcEl"><div class="hd"><img src="logo.png?v=2" alt="Arpero Woodworks"><div style="text-align:right"><b style="font-size:20px">QUOTE</b><div>#${q.num}</div><div class="sub">${fd(q.date)}</div></div></div>
-<div style="margin-bottom:8px">Prepared for <b>${esc(q.customer)}</b>${q.contact?'<br><span class="sub">'+esc(q.contact)+'</span>':''}</div>
-<table>${q.items.map(i=>`<tr><td>${esc(lineNm(i))}${i.qty>1?` × ${i.qty}`:''}</td><td class="r">${$$(i.price*i.qty)}</td></tr>`).join('')}${q.custom.map(x=>`<tr><td>${esc(x.desc)}</td><td class="r">${$$(x.price)}</td></tr>`).join('')}</table>
-<table style="margin-top:6px" class="tt"><tr class="tt"><td>Subtotal</td><td class="r">${$$(c.sub)}</td></tr>${c.disc?`<tr class="tt"><td>Discount${q.discT==='%'?' ('+q.disc+'%)':''}</td><td class="r">−${$$(c.disc)}</td></tr>`:''}${c.tax?`<tr class="tt"><td>Sales tax (8.25%)</td><td class="r">${$$(c.tax)}</td></tr>`:''}
-<tr class="big"><td>Total</td><td class="r">${$$(c.total)}</td></tr>${q.dep?`<tr class="tt"><td>Deposit due to start (${q.dep}%)</td><td class="r"><b>${$$(c.dep)}</b></td></tr>`:''}</table>
-${q.notes?`<div style="margin-top:8px;white-space:pre-wrap">${esc(q.notes)}</div>`:''}<div class="ft">Valid until ${fd(q.valid)}<br><b>Arpero Woodworks</b> · arperowoodworks.com</div></div>`;vdlg.showModal()}
-function qText(q,email){const c=qCalc(q),L=[];L.push(email?`Hi ${q.customer},`:`Arpero Woodworks — Quote #${q.num}`);if(email)L.push('','Thanks for reaching out! Here is your quote:');else L.push(`For: ${q.customer}`,`Date: ${fd(q.date)}`);L.push('');
-q.items.forEach(i=>L.push(`- ${lineNm(i)} x${i.qty}: ${$$(i.price*i.qty)}`));q.custom.forEach(x=>L.push(`- ${x.desc}: ${$$(x.price)}`));L.push('',`Subtotal: ${$$(c.sub)}`);if(c.disc)L.push(`Discount: -${$$(c.disc)}`);if(c.tax)L.push(`Sales tax (8.25%): ${$$(c.tax)}`);
-L.push(`Total: ${$$(c.total)}`);if(q.dep)L.push(`Deposit due to start (${q.dep}%): ${$$(c.dep)}`);L.push(`Valid until: ${fd(q.valid)}`);if(q.notes)L.push('',`Notes: ${q.notes}`);L.push('','To accept, just reply "Yes, I accept" and I\'ll get started once the deposit is in.');L.push('',email?'Thank you,':'',email?'Oscar':'','Arpero Woodworks','arperowoodworks.com');return L.filter((x,i,a)=>!(x===''&&a[i-1]==='')).join('\n').replace(/\n{2,}$/,'')}
+function qText(q,email){const c=qCalc(q),dep=r2(c.total/2),L=[];L.push(email?`Hi ${q.customer},`:`Arpero Woodworks — Quote #${q.num}`);if(email)L.push('','Thanks for reaching out! Here is your quote:');else L.push(`Bill to: ${q.customer}`);L.push(`Quote Date: ${fd(q.date)}`);if(q.status)L.push(`Status: ${q.status}`);L.push('');
+q.items.forEach(i=>L.push(`- ${lineNm(i)} x${i.qty} @ ${$$(i.price)}: ${$$(i.price*i.qty)}`));q.custom.forEach(x=>L.push(`- ${x.desc}: ${$$(x.price)}`));L.push('',`Subtotal: ${$$(c.sub)}`);if(c.disc)L.push(`Discount: -${$$(c.disc)}`);if(c.tax)L.push(`Sales tax (8.25%): ${$$(c.tax)}`);
+L.push(`Total: ${$$(c.total)}`,`50% Deposit Due to Start: ${$$(dep)}`,`Remaining Balance on Completion: ${$$(r2(c.total-dep))}`,`Valid Until: ${fd(q.valid)}`);if(qNotesClean(q.notes))L.push('',`Notes: ${qNotesClean(q.notes)}`);L.push('',QNOTE,'Accepted payment methods: Card, Zelle, or Cash','',email?'Thank you,':'',email?'Oscar':'','Arpero Woodworks · Houston Metro','arperowoodworks@gmail.com · arperowoodworks.com');return L.filter((x,i,a)=>!(x===''&&a[i-1]==='')).join('\n').replace(/\n{2,}$/,'')}
 function shareQ(){const t=qText(vq);if(navigator.share)navigator.share({title:'Arpero Woodworks Quote #'+vq.num,text:t}).catch(()=>{});else copyQ()}
 function copyQ(){const t=qText(vq);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>party('Quote copied'),()=>prompt('Copy this quote:',t))}
 function emailQ(){const q=vq;let to=(q.contact||'').match(/[^\s,;<>]+@[^\s,;<>]+\.[a-z]{2,}/i);to=to?to[0]:prompt('Customer email address?','');if(!to)return;if(!/@/.test(q.contact||'')){q.contact=q.contact?q.contact+' · '+to:to}
 let body=qText(q,true);const sub=encodeURIComponent('Arpero Woodworks Quote #'+q.num);let u;while((u=`mailto:${encodeURIComponent(to).replace('%40','@')}?subject=${sub}&body=${encodeURIComponent(body)}`).length>1900&&body.length>200)body=body.slice(0,body.length-150).replace(/\n[^\n]*$/,'')+'\n…\nFull quote attached on request.\nOscar · Arpero Woodworks · arperowoodworks.com';
 window.LAST_MAILTO=u;location.href=u;if(q.status==='Draft')q.status='Sent';save();renderQ()}
 
-// ---- Invoices (built on the fly from a quote or project; number + date saved on the source as inv:{num,date}) ----
-// Business rule: no deposits — full payment up front. Status is Paid in full or Due (full amount).
+// ---- Invoices (built from a project, quote or client selection; number + date saved as inv:{num,date}) ----
 let vi=null;
 function invNum(o){if(!o.inv){S.invSeq=Math.max(S.invSeq||100,...S.quotes.map(q=>q.inv?q.inv.num:0),...S.projects.map(p=>p.inv?p.inv.num:0),...(S.invoices||[]).map(v=>v.num))+1;o.inv={num:S.invSeq,date:TODAY()};save()}return o.inv}
-function invQ(id){const q=S.quotes.find(x=>x.id===id),c=qCalc(q),pj=q.projectId&&S.projects.find(x=>x.id===q.projectId),iv=invNum(q);
-const lines=[...q.items.map(i=>({desc:lineNm(i),qty:i.qty,price:i.price})),...q.custom.map(x=>({desc:x.desc,qty:1,price:+x.price||0}))];
-const paid=q.invPaid!=null?q.invPaid:!!(pj&&+pj.paid>=c.total-0.005&&c.total>0);
-showI({src:q,num:iv.num,date:iv.date,customer:q.customer,contact:q.contact,ref:'Quote #'+q.num,lines,sub:c.sub,disc:c.disc,tax:c.tax,total:c.total,paid,notes:q.notes})}
-function invP(id){const p=S.projects.find(x=>x.id==id),iv=invNum(p),pi=payInfo(p),pr=+p.price||0;
-const paid=p.invPaid!=null?p.invPaid:(pr>0&&pi.owed<=0);
-showI({src:p,num:iv.num,date:iv.date,customer:p.customer||'',contact:'',ref:p.name,lines:[{desc:p.product?lineNm({name:p.product}):p.name,qty:1,price:pr}],sub:pr,disc:0,tax:0,total:pr,paid,notes:''})}
-function showI(v){vi=v;if(window.IV_PEEK)return;iTog.textContent=v.paid?'Mark due':'Mark paid';
-iCard.innerHTML=`<div class="qc" id="ivEl"><div class="hd"><img src="logo.png?v=2" alt="Arpero Woodworks"><div style="text-align:right"><b style="font-size:20px">INVOICE</b><div>#${v.num}</div><div class="sub">${fd(v.date)}</div><span class="ist ${v.paid?'pd':'du'}">${v.paid?'PAID IN FULL':'DUE'}</span></div></div>
-<div style="margin-bottom:8px">Bill to <b>${esc(v.customer)}</b>${v.contact?'<br><span class="sub">'+esc(v.contact)+'</span>':''}${v.ref?'<br><span class="sub">Re: '+esc(v.ref)+'</span>':''}</div>
-<table><tr><th>Item</th><th class="r">Qty</th><th class="r">Price</th><th class="r">Amount</th></tr>${v.lines.map(l=>`<tr><td>${esc(l.desc)}</td><td class="r">${l.qty}</td><td class="r">${$$(l.price)}</td><td class="r">${$$(l.price*l.qty)}</td></tr>`).join('')}</table>
-<table style="margin-top:6px" class="tt"><tr class="tt"><td>Subtotal</td><td class="r">${$$(v.sub)}</td></tr>${v.disc?`<tr class="tt"><td>Discount</td><td class="r">−${$$(v.disc)}</td></tr>`:''}${v.tax?`<tr class="tt"><td>Sales tax (8.25%)</td><td class="r">${$$(v.tax)}</td></tr>`:''}
-<tr class="big"><td>Total</td><td class="r">${$$(v.total)}</td></tr><tr class="tt"><td><b>${v.paid?'Paid in full':'Amount due'}</b></td><td class="r"><b>${v.paid?$$(v.total):$$(v.total)}</b></td></tr></table>
-${v.notes?`<div style="margin-top:8px;white-space:pre-wrap">${esc(v.notes)}</div>`:''}<div class="ft">${v.paid?'Thank you for your business!':'Full payment is due before work begins. No deposits.'}<br><b>Arpero Woodworks</b> · arperowoodworks.com</div></div>`;if(!idlg.open)idlg.showModal();buildPdf()}
-function iText(v){const L=[`Arpero Woodworks — Invoice #${v.num}`,`Date: ${fd(v.date)}`,`Bill to: ${v.customer}`];if(v.ref)L.push(`Re: ${v.ref}`);L.push('');v.lines.forEach(l=>L.push(`- ${l.desc} x${l.qty} @ ${$$(l.price)}: ${$$(l.price*l.qty)}`));L.push('',`Subtotal: ${$$(v.sub)}`);if(v.disc)L.push(`Discount: -${$$(v.disc)}`);if(v.tax)L.push(`Sales tax (8.25%): ${$$(v.tax)}`);
-L.push(`Total: ${$$(v.total)}`,v.paid?`Status: PAID IN FULL — thank you!`:`Status: DUE — ${$$(v.total)} (full payment up front, no deposits)`);if(v.notes)L.push('',`Notes: ${v.notes}`);L.push('','Arpero Woodworks','arperowoodworks.com');return L.join('\n')}
-// ---- Invoice PDF (html2canvas + jsPDF, loaded on first use; PDF is pre-built when the invoice opens so iOS share stays inside the tap) ----
-const ldJs=u=>new Promise((ok,no)=>{if(document.querySelector(`script[src="${u}"]`))return ok();const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
-let iPdf=null,iPdfP=null;
+
+// ---- v26: unified Quote / Invoice documents (one shared professional design, Letter pages) ----
+const BIZLINE='<b>Arpero Woodworks</b> · Houston Metro · arperowoodworks@gmail.com · arperowoodworks.com';
+const PAYTXT='Card, Zelle, or Cash';
+const QNOTE='A 50% deposit is required to begin work, with the remaining balance due upon completion. Thank you for your interest in Arpero Woodworks!';
+const LOGO='logo.png?v=2';
+const r2=n=>Math.round((+n||0)*100)/100;
+// links between projects and quotes (quote.projectId already existed; project.quoteId is new and optional)
+function quoteOfProject(p){if(!p)return null;return (p.quoteId&&S.quotes.find(q=>q.id===p.quoteId))||S.quotes.find(q=>q.projectId===p.id)||null}
+function projectOfQuote(q){if(!q)return null;return (q.projectId&&S.projects.find(p=>p.id===q.projectId))||S.projects.find(p=>p.quoteId===q.id)||null}
+function linkQP(q,p){if(q&&p){q.projectId=p.id;p.quoteId=q.id}}
+function clientInvOf(pid){return (S.invoices||[]).find(v=>(v.pids||[]).includes(pid))||null}
+function hasInvoiceFor(p){if(!p)return false;if(p.inv)return true;const q=quoteOfProject(p);if(q&&q.inv)return true;return !!clientInvOf(p.id)}
+// one invoice record per project, stored on the project (p.inv); older invoices stored on the linked quote (q.inv) are reused, never duplicated
+function projInv(p,create){if(p.inv)return p.inv;const q=quoteOfProject(p);if(q&&q.inv){p.inv={num:q.inv.num,date:q.inv.date};if(q.invPaid!=null&&p.invPaid==null)p.invPaid=q.invPaid;if(q.invPaidOn&&!p.invPaidOn)p.invPaidOn=q.invPaidOn;return p.inv}
+if(create){invNum(p);save()}return p.inv||null}
+function quoteLines(q){return [...(q.items||[]).map(i=>({desc:lineNm(i),qty:i.qty||1,price:+i.price||0})),...(q.custom||[]).map(x=>({desc:x.desc,qty:1,price:+x.price||0}))]}
+// notes copied from a quote: drop quote-only deposit / start-of-work sentences so they never appear on an invoice
+function qNotesClean(n){if(!n)return'';return String(n).split('\n').map(l=>l.split(/(?<=[.!?])\s+/).filter(s=>!/^a 50% deposit is required to begin work/i.test(s.trim())).join(' ').trim()).filter(Boolean).join('\n')}
+function invNotes(n){if(!n)return'';return String(n).split('\n').map(l=>l.split(/(?<=[.!?])\s+/).filter(s=>!/deposit|before work|work (will )?(begin|start)|start(s|ing)? work|begin(s|ning)? work/i.test(s)).join(' ').trim()).filter(Boolean).join('\n')}
+function invDataP(p){const iv=projInv(p,true),q=quoteOfProject(p);let lines,sub,disc=0,tax=0,total,notes='',discPct='';
+if(q){const c=qCalc(q);lines=quoteLines(q);sub=c.sub;disc=c.disc;tax=c.tax;total=c.total;notes=q.notes||'';if(q.discT==='%')discPct=q.disc}
+else{const pr=+p.price||0;lines=[{desc:p.product?lineNm({name:p.product}):p.name,qty:1,price:pr}];sub=pr;total=pr}
+return{kind:'inv',src:p,projects:[p],num:iv.num,date:iv.date,customer:p.customer||(q&&q.customer)||'',contact:(q&&q.contact)||'',ref:p.name,lines,sub,disc,discPct,tax,total:r2(total),notes:invNotes(notes),quote:q}}
+function invDataQ(q){const p=projectOfQuote(q);if(p){linkQP(q,p);return invDataP(p)}const iv=invNum(q),c=qCalc(q);
+return{kind:'inv',src:q,projects:[],num:iv.num,date:iv.date,customer:q.customer,contact:q.contact,ref:'Quote #'+q.num,lines:quoteLines(q),sub:c.sub,disc:c.disc,discPct:q.discT==='%'?q.disc:'',tax:c.tax,total:r2(c.total),notes:invNotes(q.notes),quote:q}}
+function invDataC(v){const ps=(v.pids||[]).map(id=>S.projects.find(p=>p.id===id)).filter(Boolean);let total=0;const lines=ps.map(p=>{const pr=+p.price||0;total+=pr;return{desc:p.name+(p.product&&lineNm({name:p.product})!==p.name?' — '+lineNm({name:p.product}):''),qty:1,price:pr}});
+const one=ps.length===1?quoteOfProject(ps[0]):null;
+return{kind:'inv',src:v,projects:ps,num:v.num,date:v.date,customer:v.customer,contact:(one&&one.contact)||'',ref:ps.length===1?ps[0].name:'Completed orders',lines,sub:total,disc:0,discPct:'',tax:0,total:r2(total),notes:'',quote:null,client:true}}
+function invMoney(d){const srcPaid=d.projects.reduce((a,p)=>a+(+p.paid||0),0),forced=d.src.invPaid;
+const paidFull=forced===true||(forced==null&&d.total>0&&srcPaid>=d.total-0.005);
+const paid=paidFull?d.total:r2(srcPaid),bal=paidFull?0:Math.max(0,r2(d.total-srcPaid));
+const state=paidFull?'paid':paid>0.005?'partial':'due';return{paid,bal,state,srcPaid:r2(srcPaid)}}
+function quoteData(q){const c=qCalc(q),p=projectOfQuote(q);return{kind:'quote',q,num:q.num,date:q.date,valid:q.valid,status:q.status||'Draft',customer:q.customer,contact:q.contact,lines:quoteLines(q),sub:c.sub,disc:c.disc,discPct:q.discT==='%'?q.disc:'',tax:c.tax,total:r2(c.total),dep:r2(c.total/2),notes:q.notes||'',project:p}}
+// ---- blocks ----
+const THEAD='<thead><tr><th>Item</th><th class="c">Qty</th><th class="r">Price</th><th class="r">Amount</th></tr></thead>';
+function totalsRows(d,extra){return '<tr><td>Subtotal</td><td class="r">'+$$(d.sub)+'</td></tr>'+(d.disc?'<tr><td>Discount'+(d.discPct?' ('+esc(String(d.discPct))+'%)':'')+'</td><td class="r">−'+$$(d.disc)+'</td></tr>':'')+(d.tax?'<tr><td>Sales tax (8.25%)</td><td class="r">'+$$(d.tax)+'</td></tr>':'')+'<tr class="tl"><td>Total</td><td class="r">'+$$(d.total)+'</td></tr>'+extra}
+function headHTML(title,meta,stamp,cls){return '<div class="dh"><div class="dl"><img src="'+LOGO+'" alt="Arpero Woodworks"></div><div class="dr"><div class="dt">'+title+'</div><div class="dm">'+meta+'</div><span class="stamp '+cls+'">'+stamp+'</span></div></div>'}
+function tailHTML(msg,paid){return '<div class="tail"><div class="msg'+(paid?' paidmsg':'')+'">'+msg+'</div><div class="pay"><b>Accepted payment methods</b> '+PAYTXT+'</div></div>'}
+function docBlocks(d){const B=[];
+if(d.kind==='quote'){const q=d;
+B.push(headHTML('QUOTE','<div><span>Quote #</span><b>'+q.num+'</b></div><div><span>Quote Date</span><b>'+fd(q.date)+'</b></div><div><span>Valid Until</span><b>'+(fd(q.valid)||'—')+'</b></div>',esc(String(q.status).toUpperCase()),String(q.status).toLowerCase()));
+B.push('<div class="blk"><div class="col"><div class="lbl">Bill to</div><div class="bn">'+esc(q.customer)+'</div>'+(q.contact?'<div class="bs">'+esc(q.contact)+'</div>':'')+'</div>'+(q.project?'<div class="col rt"><div class="lbl">Project</div><div class="bs">'+esc(q.project.name)+'</div></div>':'')+'</div>');
+B.push({table:true,rows:q.lines.map(l=>'<tr><td>'+esc(l.desc)+'</td><td class="c">'+l.qty+'</td><td class="r">'+$$(l.price)+'</td><td class="r">'+$$(l.price*l.qty)+'</td></tr>')});
+B.push('<div class="tots"><table>'+totalsRows(q,'<tr class="ts dep"><td>50% Deposit Due to Start</td><td class="r">'+$$(q.dep)+'</td></tr><tr class="dep"><td>Remaining Balance on Completion</td><td class="r">'+$$(r2(q.total-q.dep))+'</td></tr>')+'</table></div>');
+const qn=qNotesClean(q.notes);if(qn)B.push('<div class="dnote"><div class="lbl">Notes</div>'+esc(qn)+'</div>');
+B.push(tailHTML(QNOTE,false));
+}else{const m=invMoney(d),paid=m.state==='paid',paidOn=d.src.invPaidOn||'';
+B.push(headHTML('INVOICE','<div><span>Invoice #</span><b>'+d.num+'</b></div><div><span>Invoice Date</span><b>'+fd(d.date)+'</b></div><div><span>'+(paid?(paidOn?'Paid Date':'Status'):'Terms')+'</span><b>'+(paid?(paidOn?fd(paidOn):'Paid in full'):'Due upon receipt')+'</b></div>',paid?'PAID IN FULL':m.state==='partial'?'PARTIAL':'DUE',m.state));
+B.push('<div class="blk"><div class="col"><div class="lbl">Bill to</div><div class="bn">'+(esc(d.customer)||'&nbsp;')+'</div>'+(d.contact?'<div class="bs">'+esc(d.contact)+'</div>':'')+'</div>'+(d.ref?'<div class="col rt"><div class="lbl">Reference</div><div class="bs">Re: '+esc(d.ref)+'</div></div>':'')+'</div>');
+B.push({table:true,rows:d.lines.map(l=>'<tr><td>'+esc(l.desc)+'</td><td class="c">'+l.qty+'</td><td class="r">'+$$(l.price)+'</td><td class="r">'+$$(l.price*l.qty)+'</td></tr>')});
+B.push('<div class="tots"><table>'+totalsRows(d,'<tr class="ts"><td>Amount Paid</td><td class="r">'+$$(m.paid)+'</td></tr><tr class="bal'+(paid?' ok':'')+'"><td>Balance Due</td><td class="r">'+$$(m.bal)+'</td></tr>')+'</table></div>');
+if(d.notes)B.push('<div class="dnote"><div class="lbl">Notes</div>'+esc(d.notes)+'</div>');
+B.push(tailHTML(paid?'Paid in full — thank you for your business!':'Payment is due upon receipt. Thank you for your business!',paid));
+}return B}
+// ---- paginate into Letter pages ----
+function pageShell(inner,first,d,n,N){const t=(d.kind==='quote'?'Quote #':'Invoice #')+d.num;
+return '<div class="pg">'+(first?'':'<div class="phead"><img src="'+LOGO+'" alt="Arpero Woodworks"><div><b>'+t+'</b> · '+esc(d.customer)+' (continued)</div></div>')+'<div class="pin">'+inner+'</div><div class="pfoot">'+BIZLINE+'</div>'+(N>1?'<div class="pgn">Page '+n+' of '+N+'</div>':'')+'</div>'}
+function paginate(d){const B=docBlocks(d),st=document.getElementById('docStage');st.innerHTML='<div class="pg"><div class="pin" id="measPin"></div></div>';
+const pin=st.querySelector('#measPin'),H1=pin.clientHeight,H2=H1-34;let pages=[[]],used=0,lim=H1;
+const newPage=()=>{pages.push([]);used=0;lim=H2;pin.innerHTML=''};
+const put=html=>{const w=document.createElement('div');w.innerHTML=html;pin.appendChild(w);return w};
+const gap=()=>pages[pages.length-1].length?14:0;
+B.forEach(b=>{
+if(b.table){let rows=b.rows.length?b.rows.slice():['<tr><td colspan="4" class="bs">No items</td></tr>'];
+while(rows.length){const g=gap();const base=used+g;let t=put('<table style="margin-top:'+g+'px">'+THEAD+'<tbody></tbody></table>'),tb=t.querySelector('tbody'),cnt=0;
+while(rows.length){tb.insertAdjacentHTML('beforeend',rows[0]);if(base+t.offsetHeight>lim-2&&cnt>0){tb.lastElementChild.remove();break}rows.shift();cnt++}
+if(cnt===0){t.remove();if(pages[pages.length-1].length){newPage();continue}t=put('<table>'+THEAD+'<tbody>'+rows.shift()+'</tbody></table>');cnt=1}
+used=t.getBoundingClientRect().bottom-pin.getBoundingClientRect().top;pages[pages.length-1].push(t.outerHTML);if(rows.length)newPage()}
+return}
+let w=put('<div>'+b+'</div>');const bh=w.offsetHeight;if(used+bh>lim&&pages[pages.length-1].length){w.remove();newPage();w=put('<div>'+b+'</div>')}pages[pages.length-1].push(b);used=w.getBoundingClientRect().bottom-pin.getBoundingClientRect().top;return
+if(used+bh>lim&&pages[pages.length-1].length)newPage();pages[pages.length-1].push(b);used+=bh});
+const N=pages.length;st.innerHTML='';return pages.map((p,i)=>pageShell(p.join(''),i===0,d,i+1,N))}
+// ---- preview inside the modal (scaled to fit the phone) ----
+let docPages=[];
+function showDoc(container,d){docPages=paginate(d);container.innerHTML='<div class="docprev">'+screenHTML(d)+'</div>'}
+function screenHTML(d){const B=docBlocks(d);let h='',rows=null;
+B.forEach(b=>{if(b.table){h+='<table class="lines"><colgroup><col><col style="width:44px"><col style="width:76px"><col style="width:82px"></colgroup>'+THEAD+'<tbody>'+(b.rows.join('')||'<tr><td colspan="4" class="bs">No items</td></tr>')+'</tbody></table>';return}h+=b});
+return '<div class="pg scr">'+h+'</div>'}
+function fitDoc(container){const prev=container.querySelector('.docprev');if(!prev)return;const w=prev.clientWidth;if(!w)return;const s=w/816;prev.querySelectorAll('.pgw').forEach(g=>{g.style.width=w+'px';g.style.height=Math.ceil(1056*s)+'px';const pg=g.firstElementChild;pg.style.transform='scale('+s+')';pg.style.transformOrigin='0 0'})}
+window.addEventListener('resize',()=>{document.querySelectorAll('.docprev').forEach(p=>fitDoc(p.parentElement))});
+// ---- PDF: one Letter page per document page ----
+async function pagesPdf(pages,title,name){await pdfLibs();const st=document.getElementById('docStage');st.innerHTML=pages.join('');
+await Promise.all([...st.querySelectorAll('img')].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));
+const{jsPDF}=window.jspdf,d=new jsPDF({unit:'pt',format:'letter',orientation:'portrait'});const pgs=[...st.querySelectorAll('.pg')];
+for(let i=0;i<pgs.length;i++){const cv=await html2canvas(pgs[i],{scale:2.5,backgroundColor:'#fff',useCORS:true,width:816,height:1056,windowWidth:1200});if(i)d.addPage('letter','portrait');d.addImage(cv.toDataURL('image/jpeg',0.95),'JPEG',0,0,612,792)}
+d.setProperties({title});st.innerHTML='';return new File([d.output('blob')],name,{type:'application/pdf'})}
+function printPages(pages,title){const pr=document.getElementById('printRoot');pr.innerHTML=pages.join('');const t=document.title;document.title=title;const done=()=>{document.title=t;window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);window.print();setTimeout(done,1500)}
+function dlFile(f){const u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
+
+// ---- document modal state: vdlg shows either the Quote or the Invoice, with a Quote / Invoice switch ----
+let docMode=null,docProj=null,docQuote=null,docInv=null,qPdf=null,qPdfP=null,qPdfKey='';
+function segHTML(mode,canQ,canI){if(!canQ||!canI)return '';return '<div class="docseg" role="tablist"><button role="tab" class="'+(mode==='quote'?'on':'')+'" onclick="switchDoc(\'quote\')">QUOTE</button><button role="tab" class="'+(mode==='inv'?'on':'')+'" onclick="switchDoc(\'inv\')">INVOICE</button></div>'}
+function switchDoc(mode){if(mode===docMode)return;
+if(mode==='quote'){let q=docQuote||(docProj&&quoteOfProject(docProj));if(!q&&docProj){q=makeQuoteForProject(docProj)}if(q)viewQ(q.id);return}
+if(docInv&&docInv.client){return}
+if(docProj){invP(docProj.id);return}
+if(docQuote){invQ(docQuote.id)}}
+function docActsQuote(q,canI){return '<div class="docacts"><button class="p" onclick="shareQP()">Share PDF</button><button onclick="dlQ()">Download PDF</button><button onclick="printQ()">Print</button><button onclick="emailQ()">Email quote</button><button onclick="copyQ()">Copy text</button>'+(q.status==='Draft'||q.status==='Sent'?'<button onclick="acceptFromDoc(\''+q.id+'\')">✓ Accept quote</button>':'')+(canI?'<button onclick="switchDoc(\'inv\')">Switch to Invoice</button>':'')+'<button onclick="vdlg.close()">Close</button></div>'}
+function docActsInv(d,canQ){const m=invMoney(d);return '<div class="docacts"><button class="p" onclick="shareI()">Share PDF</button><button onclick="dlI()">Download PDF</button><button onclick="printI()">Print</button><button onclick="emailI()">Email invoice</button><button onclick="copyI()">Copy text</button><button onclick="toggleI()">'+(m.state==='paid'?'Mark due':'Mark paid')+'</button>'+(canQ?'<button onclick="switchDoc(\'quote\')">Switch to Quote</button>':'')+'<button onclick="vdlg.close()">Close</button></div>'}
+function openDoc(){if(!vdlg.open)vdlg.showModal()}
+function viewQ(id){const q=vq=S.quotes.find(x=>x.id===id);if(!q)return;const p=projectOfQuote(q);if(p)linkQP(q,p);docMode='quote';docQuote=q;docProj=p;docInv=null;vi=null;
+const d=quoteData(q),hasInv=!!(p?(projInv(p,false)||clientInvOf(p.id)):q.inv);
+qCard.innerHTML=segHTML('quote',true,true);const box=document.createElement('div');qCard.appendChild(box);showDoc(box,d);
+qCard.insertAdjacentHTML('beforeend',docActsQuote(q,true));openDoc();buildQPdf()}
+function acceptFromDoc(id){acceptQ(id);viewQ(id)}
+function showI(d){vi=d;if(window.IV_PEEK)return;docMode='inv';docInv=d;docProj=d.client?null:(d.projects[0]||null);docQuote=d.quote||null;
+const canQ=!d.client;
+qCard.innerHTML=segHTML('inv',canQ,true);const box=document.createElement('div');qCard.appendChild(box);showDoc(box,d);
+qCard.insertAdjacentHTML('beforeend',docActsInv(d,canQ));openDoc();buildPdf()}
+function invP(id){const p=S.projects.find(x=>x.id==id);if(!p)return;const c=clientInvOf(p.id);if(c&&!p.inv&&!(quoteOfProject(p)||{}).inv){invShow(c);return}showI(invDataP(p))}
+function invQ(id){const q=S.quotes.find(x=>x.id===id);if(q)showI(invDataQ(q))}
+function invShow(v){showI(invDataC(v))}
+function iText(v,email){const m=invMoney(v),L=[],paid=m.state==='paid';
+if(email){L.push('Hi '+(v.customer||'there')+',','','Here is your invoice from Arpero Woodworks:','')}
+L.push('Arpero Woodworks — Invoice #'+v.num,'Invoice Date: '+fd(v.date),paid?(v.src.invPaidOn?'Paid Date: '+fd(v.src.invPaidOn):'Status: Paid in full'):'Terms: Due upon receipt','Bill to: '+(v.customer||''));if(v.contact)L.push(v.contact);if(v.ref)L.push('Re: '+v.ref);L.push('');
+v.lines.forEach(l=>L.push('- '+l.desc+' x'+l.qty+' @ '+$$(l.price)+': '+$$(l.price*l.qty)));L.push('','Subtotal: '+$$(v.sub));if(v.disc)L.push('Discount: -'+$$(v.disc));if(v.tax)L.push('Sales tax (8.25%): '+$$(v.tax));
+L.push('Total: '+$$(v.total),'Amount Paid: '+$$(m.paid),'Balance Due: '+$$(m.bal),'Status: '+(paid?'PAID IN FULL':m.state==='partial'?'PARTIAL — balance due '+$$(m.bal):'DUE — '+$$(m.bal)));
+if(v.notes)L.push('','Notes: '+v.notes);
+L.push('',paid?'Paid in full — thank you for your business!':'Payment is due upon receipt. Thank you for your business!','Accepted payment methods: '+PAYTXT,'','Arpero Woodworks · Houston Metro','arperowoodworks@gmail.com · arperowoodworks.com');return L.join('\n')}
+function emailI(){const v=vi;if(!v)return;let to=(v.contact||'').match(/[^\s,;<>]+@[^\s,;<>]+\.[a-z]{2,}/i);to=to?to[0]:prompt('Customer email address?','');if(!to)return;
+let body=iText(v,true);const sub=encodeURIComponent('Arpero Woodworks Invoice #'+v.num);let u;while((u='mailto:'+encodeURIComponent(to).replace('%40','@')+'?subject='+sub+'&body='+encodeURIComponent(body)).length>1900&&body.length>200)body=body.slice(0,body.length-150).replace(/\n[^\n]*$/,'')+'\n…\nOscar · Arpero Woodworks · arperowoodworks.com';
+window.LAST_MAILTO=u;location.href=u}
+// ---- Invoice PDF ----
+let iPdf=null,iPdfP=null,iPdfKey='';
+const ldJs=u=>new Promise((ok,no)=>{if(document.querySelector('script[src="'+u+'"]'))return ok();const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
 function pdfLibs(){return Promise.all([ldJs('https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js'),ldJs('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js')])}
-function buildPdf(){const v=vi;iPdf=null;iPdfP=pdfLibs().then(()=>html2canvas(document.getElementById('ivEl'),{scale:2,backgroundColor:'#fff',useCORS:true})).then(cv=>{const{jsPDF}=window.jspdf,d=new jsPDF({unit:'pt',format:'letter'}),W=612,H=792,m=40,w=W-2*m;let h=cv.height*w/cv.width;const sc=h>H-2*m?(H-2*m)/h:1;
-d.addImage(cv.toDataURL('image/jpeg',0.92),'JPEG',m+(w-w*sc)/2,m,w*sc,h*sc);d.setProperties({title:'Arpero Woodworks Invoice #'+v.num});const name='Arpero-Invoice-'+v.num+'.pdf';iPdf=new File([d.output('blob')],name,{type:'application/pdf'});window.LAST_PDF=iPdf;return iPdf});iPdfP.catch(()=>{});return iPdfP}
+function buildPdf(){const v=vi;if(!v)return Promise.resolve(null);iPdf=null;const pages=docPages.slice();iPdfP=pagesPdf(pages,'Arpero Woodworks Invoice #'+v.num,'Arpero-Invoice-'+v.num+'.pdf').then(f=>{if(vi===v)iPdf=f;window.LAST_PDF=f;return f});iPdfP.catch(()=>{});return iPdfP}
 function shareI(){const t=iText(vi),title='Arpero Woodworks Invoice #'+vi.num;
 const go=f=>{if(f&&navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f],title,text:'Invoice #'+vi.num+' from Arpero Woodworks'}).catch(()=>{});if(navigator.share)return navigator.share({title,text:t}).catch(()=>{});copyI()};
-if(iPdf)go(iPdf);else{toast&&toast('Making PDF…');(iPdfP||buildPdf()).then(go,()=>go(null))}}
-function dlI(){(iPdf?Promise.resolve(iPdf):(iPdfP||buildPdf())).then(f=>{const u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)},()=>alert('Could not make the PDF (no internet?). Use Print instead.'))}
+if(iPdf)go(iPdf);else{(iPdfP||buildPdf()).then(go,()=>go(null))}}
+function dlI(){(iPdf?Promise.resolve(iPdf):(iPdfP||buildPdf())).then(dlFile,()=>alert('Could not make the PDF (no internet?). Use Print instead.'))}
 function copyI(){const t=iText(vi);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>party('Invoice copied'),()=>prompt('Copy this invoice:',t))}
-function printI(){const t=document.title;document.title='Arpero-Invoice-'+vi.num;window.print();setTimeout(()=>document.title=t,1000)}
+function printI(){if(vi)printPages(docPages,'Arpero-Invoice-'+vi.num)}
+// ---- Quote PDF ----
+function buildQPdf(){const q=vq;if(!q)return Promise.resolve(null);qPdf=null;const pages=docPages.slice();qPdfP=pagesPdf(pages,'Arpero Woodworks Quote #'+q.num,'Arpero-Quote-'+q.num+'.pdf').then(f=>{if(vq===q)qPdf=f;window.LAST_QPDF=f;return f});qPdfP.catch(()=>{});return qPdfP}
+function shareQP(){const t=qText(vq),title='Arpero Woodworks Quote #'+vq.num;
+const go=f=>{if(f&&navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f],title,text:'Quote #'+vq.num+' from Arpero Woodworks'}).catch(()=>{});if(navigator.share)return navigator.share({title,text:t}).catch(()=>{});copyQ()};
+if(qPdf)go(qPdf);else{(qPdfP||buildQPdf()).then(go,()=>go(null))}}
+function dlQ(){(qPdf?Promise.resolve(qPdf):(qPdfP||buildQPdf())).then(dlFile,()=>alert('Could not make the PDF (no internet?). Use Print instead.'))}
+function printQ(){if(vq)printPages(docPages,'Arpero-Quote-'+vq.num)}
+
 // ---- Balance Sheet (auto from projects, log, materials; S.bal = {start, owner, equip:[{name,value}], liab:[{name,value}]}) ----
 function balD(){S.bal=S.bal||{};const b=S.bal;b.equip=b.equip||[];b.liab=b.liab||[];return b}
 function balCalc(){const b=balD(),n=x=>+x||0;let col=0,cost=0,ar=0;S.projects.forEach(p=>{const i=payInfo(p);col+=i.pd;cost+=(p.costs||[]).filter(c=>c.name!=='Materials from stock').reduce((a,c)=>a+n(c.amount),0);if(p.done||(S.invoices||[]).some(v=>v.pids.includes(p.id))||p.inv)ar+=i.owed});
@@ -434,7 +646,8 @@ function balShare(){const title='Arpero Woodworks Balance Sheet',go=f=>{if(f&&na
 if(balPdf)go(balPdf);else{toast('Making PDF…');(balPdfP||balBuild()).then(go,()=>go(null))}}
 function balDl(){(balPdf?Promise.resolve(balPdf):(balPdfP||balBuild())).then(f=>{const u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)},()=>alert('Could not make the PDF (no internet?).'))}
 function invPjs(o){if(o.pids)return o.pids.map(id=>S.projects.find(p=>p.id===id)).filter(Boolean);if(o.projectId){const p=S.projects.find(x=>x.id===o.projectId);return p?[p]:[]}return S.projects.includes(o)?[o]:[]}
-function toggleI(){const np=!vi.paid;vi.src.invPaid=np;invPjs(vi.src).forEach(p=>{if(np){if(p.prePaid==null)p.prePaid=+p.paid||0;p.paid=+p.price||0}else{p.paid=p.prePaid!=null?p.prePaid:0;delete p.prePaid}});save();R();vi.paid=!vi.paid;showI(vi);if(!vI.hidden)renderIv()}
+function toggleI(){const d=vi;if(!d)return;const np=invMoney(d).state!=='paid';d.src.invPaid=np;if(np)d.src.invPaidOn=TODAY();else delete d.src.invPaidOn;d.projects.forEach(p=>{if(np){if(p.prePaid==null)p.prePaid=+p.paid||0;p.paid=Math.max(+p.price||0,+p.paid||0)}else{p.paid=p.prePaid!=null?p.prePaid:0;delete p.prePaid}});save();R();showI(refreshInv(d));if(!vI.hidden)renderIv()}
+function refreshInv(d){if(d.client)return invDataC(d.src);if(S.projects.includes(d.src))return invDataP(d.src);return invDataQ(d.src)}
 
 function clients(){const m={};S.projects.filter(p=>p.done).forEach(p=>{const n=(p.customer||'').trim();if(n)m[n.toLowerCase()]=m[n.toLowerCase()]||n});return Object.values(m).sort((a,b)=>a.localeCompare(b))}
 function pickClient(){const c=clients();if(!c.length)return alert('No finished projects with a customer name yet. Mark a project Done ✓ first.');cliSel.innerHTML=c.map(n=>`<option>${esc(n)}</option>`).join('');cliList();cdlgI.showModal()}
@@ -442,9 +655,16 @@ const cliPjs=()=>{const k=cliSel.value.trim().toLowerCase();return S.projects.fi
 function cliList(){cliAll.checked=false;cliPj.innerHTML=cliPjs().map(p=>{const iv=(S.invoices||[]).filter(v=>v.pids.includes(p.id)).pop();return`<label class="card" style="display:flex;align-items:center;gap:10px;margin:6px 0;padding:10px"><input type="checkbox" value="${p.id}" style="width:22px;height:22px" onchange="cliCnt()"><span style="flex:1"><b>${esc(p.name)}</b><br><span class="sub">Finished ${fd(p.doneOn)}${iv?` · <b class="neg">⚠ Already on invoice #${iv.num} (${fd(iv.date)})</b>`:''}</span></span><b>${$$(+p.price||0)}</b></label>`}).join('');cliCnt()}
 function cliCnt(){const ids=[...cliPj.querySelectorAll('input:checked')].map(c=>c.value),t=S.projects.filter(p=>ids.includes(p.id)).reduce((a,p)=>a+(+p.price||0),0);cliTot.textContent=ids.length?`${ids.length} selected · Total ${$$(t)}`:'Nothing selected yet'}
 function invSel(){const ids=[...cliPj.querySelectorAll('input:checked')].map(c=>c.value);if(!ids.length)return alert('Check at least one project.');cdlgI.close();S.invoices=S.invoices||[];const v={customer:cliSel.value,pids:ids};invNum(v);v.num=v.inv.num;v.date=v.inv.date;S.invoices.push(v);save();invShow(v)}
-function invShow(v){const ps=v.pids.map(id=>S.projects.find(p=>p.id===id)).filter(Boolean);let total=0;const lines=ps.map(p=>{const pr=+p.price||0;total+=pr;return{desc:p.name+(p.product?' — '+lineNm({name:p.product}):''),qty:1,price:pr}});
-const allPaid=ps.every(p=>+p.price>0&&payInfo(p).owed<=0);showI({src:v,num:v.num,date:v.date,customer:v.customer,contact:'',ref:ps.length+' finished project'+(ps.length>1?'s':''),lines,sub:total,disc:0,tax:0,total,paid:v.invPaid!=null?v.invPaid:allPaid,notes:''})}
 
+// ---- v26 workflow: Project -> Quote -> Accepted -> Invoice at 100% ----
+function makeQuoteForProject(p){let q=quoteOfProject(p);if(q){linkQP(q,p);return q}
+const prod=p.product&&PRODUCTS.some(x=>x[0]===p.product)?p.product:'';
+q={id:Math.random().toString(36).slice(2),num:(S.quotes.reduce((a,x)=>Math.max(a,x.num||0),1000))+1,customer:(p.customer||'').trim()||p.name,contact:'',date:TODAY(),valid:addD(TODAY(),14),items:prod?[{name:prod,price:+p.price||0,qty:1}]:[],custom:prod?[]:[{desc:p.name,price:+p.price||0}],disc:0,discT:'%',tax:false,dep:50,notes:'',status:'Draft',mats:(p.materialsUsed||[]).map(m=>({mid:m.mid,qty:m.qty})),xcost:0};
+S.quotes.push(q);linkQP(q,p);save();return q}
+function quoteFromProject(pid){const p=S.projects.find(x=>x.id==pid);if(!p)return;const q=makeQuoteForProject(p);R();viewQ(q.id)}
+function autoInvoice(p){if(!p||hasInvoiceFor(p))return null;const iv=projInv(p,true);if(!iv)return null;save();docToast('Invoice #'+iv.num+' created for '+p.name,()=>{tab('i');invP(p.id)},'Open invoice');R();return iv}
+function docToast(msg,fn,label){document.querySelectorAll('.doctoast').forEach(t=>t.remove());const t=document.createElement('div');t.className='toast doctoast';t.style.cssText+=';background:#3a2414;color:#fff;display:flex;gap:12px;align-items:center;justify-content:space-between;top:auto;bottom:calc(84px + env(safe-area-inset-bottom,0px));left:4vw;transform:none;width:92vw;max-width:92vw;box-sizing:border-box;line-height:1.3;z-index:120;border:1px solid #c98a3c';t.innerHTML='<span>'+esc(msg)+'</span><button style="min-height:40px;padding:0 14px;white-space:nowrap;flex:none;border-radius:10px;font-weight:800;background:#c98a3c;color:#1e120a">'+esc(label)+'</button>';
+t.querySelector('button').onclick=()=>{t.remove();fn()};document.body.appendChild(t);setTimeout(()=>t.remove(),9000)}
 // ---- Build Steps (p.steps [{t,done}]; user templates S.stepTpls [{name,steps:[t]}]) ----
 const BS_BUILTIN=[{name:'End-grain checkerboard board 18x12 (walnut/maple)',steps:["Joint one face and one edge on all 8/4 walnut and maple stock.", "Plane both species to 1-3/4 in thick.", "Crosscut all stock to 20 in long.", "Rip 8 walnut and 8 maple strips at 1-1/8 in (same fence setting).", "Lay out alternating walnut/maple, 16 strips.", "Glue up with Titebond III, pipe clamps alternating over and under; cure overnight.", "Scrape squeeze-out; plane both faces to 1-1/2 in.", "Joint one end square.", "Crosscut 9 slices at 1-3/4 in with sled or miter saw stop block (8 used, 1 spare).", "Flip every other slice end for end to form the checkerboard.", "Glue up slices end grain up with cauls; cure overnight.", "Flatten with router sled or 40-60 grit sanding (no planer on end grain); about 1-5/8 in final.", "Square and trim to 18 x 12 in with light passes on a sled.", "Rout a 4 in long, 1/2 in deep finger groove centered on each 12 in end with a 3/4 in core-box bit.", "Round over all edges at 1/8 in.", "Sand 80/120/180/220, raise grain with damp rag, sand 220 again.", "Mineral oil 2-3 coats 12 h apart, then board wax.", "Photograph the board and message the customer for pickup (Tomball)."]}];
 let bsid=null;const bsP=()=>S.projects.find(x=>x.id==bsid);
@@ -463,17 +683,18 @@ function bsSaveT(){const p=bsP();if(!p.steps.length)return alert('Add some steps
 
 // ---- Invoices tab: every saved invoice (client invoices in S.invoices, single ones on quote.inv / project.inv) ----
 let ivF='all';
-function ivAll(){const out=[],peek=(fn,open)=>{window.IV_PEEK=1;try{fn()}finally{window.IV_PEEK=0}if(vi)out.push({v:vi,open})};
-(S.invoices||[]).forEach(x=>peek(()=>invShow(x),()=>invShow(x)));S.quotes.filter(q=>q.inv).forEach(q=>peek(()=>invQ(q.id),()=>invQ(q.id)));S.projects.filter(p=>p.inv).forEach(p=>peek(()=>invP(p.id),()=>invP(p.id)));vi=null;
+function ivAll(){const keep=vi;try{return ivAllRaw()}finally{vi=keep}}
+function ivAllRaw(){const out=[],peek=(fn,open)=>{window.IV_PEEK=1;try{fn()}finally{window.IV_PEEK=0}if(vi)out.push({v:vi,open})};
+(S.invoices||[]).forEach(x=>peek(()=>invShow(x),()=>invShow(x)));S.quotes.filter(q=>q.inv).forEach(q=>{const p=projectOfQuote(q);if(p&&p.inv&&p.inv.num===q.inv.num)return;peek(()=>invQ(q.id),()=>invQ(q.id))});S.projects.filter(p=>p.inv).forEach(p=>peek(()=>invP(p.id),()=>invP(p.id)));vi=null;
 return out.sort((a,b)=>b.v.num-a.v.num)}
-idlg.addEventListener("close",()=>{if(!vI.hidden)renderIv()});function ivFilt(f){ivF=f;renderIv()}
-let IVO=[];function renderIv(){ivF_btns();IVO=ivAll().filter(x=>ivF==='all'||(ivF==='paid')===!!x.v.paid);
-ivList.innerHTML=IVO.map((x,i)=>{const v=x.v;return`<div class="card" style="cursor:pointer" onclick="IVO[${i}].open()"><div class="top"><div><div class="name">#${v.num} · ${esc(v.customer)}</div><div class="sub">${fd(v.date)}${v.ref?' · '+esc(v.ref):''}</div></div><span class="st ${v.paid?'pd':'np'}">${v.paid?'Paid':'Due'}</span></div><div class="money"><span>Total <b>${$$(v.total)}</b></span><span class="sub">Tap to open, share PDF or mark paid</span></div></div>`}).join('')||`<div class="sub" style="margin-top:10px">${ivF==='all'?'No invoices yet. Tap 🧾 Invoice a client, or 🧾 Invoice on a project or quote.':'No '+ivF+' invoices.'}</div>`}
+vdlg.addEventListener("close",()=>{if(!vI.hidden)renderIv()});function ivFilt(f){ivF=f;renderIv()}
+let IVO=[];function renderIv(){ivF_btns();IVO=ivAll().filter(x=>ivF==='all'||(ivF==='paid')===(invMoney(x.v).state==='paid'));
+ivList.innerHTML=IVO.map((x,i)=>{const v=x.v;return`<div class="card" style="cursor:pointer" onclick="IVO[${i}].open()"><div class="top"><div><div class="name">#${v.num} · ${esc(v.customer)}</div><div class="sub">${fd(v.date)}${v.ref?' · '+esc(v.ref):''}</div></div><span class="st ${invMoney(v).state==='paid'?'pd':invMoney(v).state==='partial'?'pp':'np'}">${invMoney(v).state==='paid'?'Paid':invMoney(v).state==='partial'?'Partial':'Due'}</span></div><div class="money"><span>Total <b>${$$(v.total)}</b></span>${invMoney(v).state==='partial'?`<span>Balance due <b>${$$(invMoney(v).bal)}</b></span>`:''}<span class="sub">Tap to open, share PDF or mark paid</span></div></div>`}).join('')||`<div class="sub" style="margin-top:10px">${ivF==='all'?'No invoices yet. Tap 🧾 Invoice a client, or 🧾 Invoice on a project or quote.':'No '+ivF+' invoices.'}</div>`}
 function ivF_btns(){ivF_el=document.querySelectorAll('#ivF button');ivF_el.forEach(b=>b.classList.toggle('p',b.dataset.f===ivF))}
-function convQ(id){const q=S.quotes.find(x=>x.id===id),c=qCalc(q);if(q.projectId&&S.projects.some(x=>x.id===q.projectId))return;const nm=(q.items[0]?q.items[0].name.split(' — ')[0]:q.custom[0]?q.custom[0].desc:'Custom order')+(q.items.length+q.custom.length>1?' + more':'');
+function convQ(id){const q=S.quotes.find(x=>x.id===id),c=qCalc(q);const ex=projectOfQuote(q);if(ex){linkQP(q,ex);save();return ex}const nm=(q.items[0]?q.items[0].name.split(' — ')[0]:q.custom[0]?q.custom[0].desc:'Custom order')+(q.items.length+q.custom.length>1?' + more':'');
 const p=P(nm,q.customer,'','',[`From quote #${q.num}`,...q.items.map(i=>`${lineNm(i)} x${i.qty}`),...q.custom.map(x=>x.desc),q.notes].filter(Boolean).join('\n'));p.price=Math.round(c.net*100)/100;p.product=q.items[0]?q.items[0].name:'';p.materialsUsed=(q.mats||[]).map(m=>({id:Math.random().toString(36).slice(2),mid:m.mid,qty:m.qty,used:false}));if(c.cost)p.costs=[{name:'Est. cost (quote)',amount:Math.round(c.cost*100)/100}];
-S.projects.push(p);q.projectId=p.id;save();R();renderQ();projToast(q.customer,p.id)}
-function acceptQ(id){const q=S.quotes.find(x=>x.id===id);q.status='Accepted';save();renderQ();if(!q.projectId)convQ(id)}
+S.projects.push(p);linkQP(q,p);save();R();renderQ();projToast(q.customer,p.id);return p}
+function acceptQ(id){const q=S.quotes.find(x=>x.id===id);if(!q)return;q.status='Accepted';save();convQ(id);renderQ();if(!vQ.hidden)renderQ()}
 function projToast(cu,pid){const t=document.createElement('div');t.className='toast';t.style.cssText+='background:#111;color:#fff;display:flex;gap:10px;align-items:center;top:auto;bottom:90px';t.innerHTML=`<span>Project created for ${esc(cu)}</span><button style="min-height:36px;padding:0 10px">Open</button>`;
 t.querySelector('button').onclick=()=>{t.remove();tab('p');const i=S.projects.findIndex(x=>x.id===pid);const el=document.querySelectorAll('#active .card');const c=[...el].find(e=>e.innerHTML.includes(pid));(c||el[el.length-1]||document.body).scrollIntoView({behavior:'smooth',block:'center'})};document.body.appendChild(t);setTimeout(()=>t.remove(),6000)}
 // ---- Cloud sync (Firebase; adapter injected by the module script below, or a mock in tests) ----
@@ -585,7 +806,9 @@ listen:(uid,cb)=>F.onSnapshot(ref(uid),s=>{if(s.exists()&&!s.metadata.hasPending
 </script><style>.btnl{display:block;text-align:center;text-decoration:none;padding:12px;border-radius:10px;border:1px solid #111;background:#f5f5f5;color:#111;font-size:16px}.btnl.p{background:#0f2d52;color:#fff}
 .cpr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #ddd}.cpr span{min-width:0;overflow-wrap:anywhere}.cpr small{display:block;color:#888;font-size:12px}.cpr button{flex:0 0 auto;min-height:36px;padding:4px 12px}
 .sh{padding:8px 0;border-bottom:1px solid #ddd}.sh .row button{padding:6px 10px}.stoast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#111;color:#fff;padding:8px 16px;border-radius:20px;z-index:99}
-#vS label{display:block;font-size:13px}#vS input,#vS select{width:100%;box-sizing:border-box}#sQ{margin:6px 0}</style>
+#vS label{display:block;font-size:13px}#vS input,#vS select{width:100%;box-sizing:border-box}#sQ{margin:6px 0}
+@media print{body{padding-bottom:0!important;padding-top:0!important}body::before{display:none!important}}
+</style>
 <script>
 // ---- Shipping (separate key; not cloud-synced so buyer addresses stay on this phone) ----
 const SK='arperoShip1';let SH;try{SH=JSON.parse(localStorage.getItem(SK))}catch(e){}
