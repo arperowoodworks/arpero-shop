@@ -203,14 +203,15 @@ body{padding-bottom:calc(110px + env(safe-area-inset-bottom))!important}.fab{bot
 .hud,.card,.tot div,.int,.money,.cal .grp,.cal .warn,dialog,.mi.lowbox{background:rgba(255,255,255,.12)!important;-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%)}
 nav.tabs{background:rgba(35,24,16,.55)!important;-webkit-backdrop-filter:blur(24px) saturate(170%)!important;backdrop-filter:blur(24px) saturate(170%)!important}
 button:not(nav button){-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}}
-</style></head><body>
+</style><link rel="stylesheet" href="jobs.css?v=27"></head><body>
 <div id="docStage" aria-hidden="true"></div><div id="printRoot"></div>
 <header style="display:flex;align-items:center;gap:12px;margin:14px 0 6px"><img src="logo.png?v=2" alt="Arpero Woodworks" style="height:56px;background:#fff;border-radius:10px;padding:4px 8px"><h1 style="margin:0">Arpero Shop</h1><span id="syPill" class="qst" style="margin-left:auto" onclick="syncBox.scrollIntoView({behavior:'smooth'})">Signed out</span></header>
 <div class="hud" id="hud"></div><div class="tot" id="totEl"></div><div class="focus" id="focusEl"></div>
-<nav class="tabs" id="tabbar"><button id="tP" class="on" onclick="tab('p')"><svg class="tic" viewBox="0 0 24 24"><path d="M14.5 4.5 19.5 9.5 10 19H5v-5z"/><path d="m12.5 6.5 5 5"/></svg><span>Projects</span></button><button id="tL" onclick="tab('l')"><svg class="tic" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg><span>Log</span></button><button id="tM" onclick="tab('m')"><svg class="tic" viewBox="0 0 24 24"><path d="M3.5 8 12 3.5 20.5 8v8L12 20.5 3.5 16z"/><path d="M3.5 8 12 12.5 20.5 8M12 12.5v8"/></svg><span>Stock</span><span id="mCnt"></span></button><button id="tY" onclick="tab('y')"><svg class="tic" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>Layout</span></button><button id="tQ" onclick="tab('q')"><svg class="tic" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14.5 3v4.5H19M9.5 12h6M9.5 16h6"/></svg><span>Quotes</span></button><button id="tI" onclick="tab('i')"><svg class="tic" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span>Invoices</span></button><button id="tS" onclick="tab('s')"><svg class="tic" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span>Ship</span></button><button id="tC" onclick="tab('c')"><svg class="tic" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Calendar</span></button></nav>
+<nav class="tabs" id="tabbar"><button id="tP" class="on" onclick="tab('p')"><svg class="tic" viewBox="0 0 24 24"><path d="M14.5 4.5 19.5 9.5 10 19H5v-5z"/><path d="m12.5 6.5 5 5"/></svg><span>Projects</span></button><button id="tJ" onclick="tab('j')"><svg class="tic" viewBox="0 0 24 24"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg><span>Jobs</span></button><button id="tL" onclick="tab('l')"><svg class="tic" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg><span>Log</span></button><button id="tM" onclick="tab('m')"><svg class="tic" viewBox="0 0 24 24"><path d="M3.5 8 12 3.5 20.5 8v8L12 20.5 3.5 16z"/><path d="M3.5 8 12 12.5 20.5 8M12 12.5v8"/></svg><span>Stock</span><span id="mCnt"></span></button><button id="tY" onclick="tab('y')"><svg class="tic" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>Layout</span></button><button id="tQ" onclick="tab('q')"><svg class="tic" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14.5 3v4.5H19M9.5 12h6M9.5 16h6"/></svg><span>Quotes</span></button><button id="tI" onclick="tab('i')"><svg class="tic" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span>Invoices</span></button><button id="tS" onclick="tab('s')"><svg class="tic" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span>Ship</span></button><button id="tC" onclick="tab('c')"><svg class="tic" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Calendar</span></button></nav>
 <div id="vP"><h2>Projects</h2><div id="active"></div>
 <details id="fin"><summary>Finished</summary><div id="done"></div></details>
 <h2>Made to order (Shop)</h2><div id="shop"></div></div>
+<div id="vJ" hidden></div>
 <div id="vL" hidden><h2>Woodworking Log</h2>
 <button class="p" style="width:100%;margin-bottom:10px" onclick="balOpen()">📊 Balance Sheet</button>
 <div class="card"><div class="qa"><input id="lAmt" type="number" step="0.01" inputmode="decimal" placeholder="Amount $"><input id="lDate" type="date"><input id="lNote" placeholder="Note (optional)" style="grid-column:1/3"></div>
@@ -847,5 +848,41 @@ sLog.innerHTML=L.map(x=>`<div class="sh">${head(x)}<div class="sub">${new Date(x
 (function(){renderPre();try{const d=JSON.parse(localStorage.getItem(SK+'d'));if(d)SF.forEach(f=>{if(d[f]!=null)sv(f).value=d[f]})}catch(e){}
 SF.forEach(f=>sv(f).addEventListener('input',renderCopy));sSrc.addEventListener('change',renderCopy);renderCopy();renderShip();
 const ot=tab;tab=function(t){vI.hidden=t!=='i';tI.classList.toggle('on',t==='i');if(t==='i')renderIv();vS.hidden=t!=='s';tS.classList.toggle('on',t==='s');ot(t);if(t==='s'||t==='i')document.querySelector('.fab').hidden=true};})();
+</script>
+
+<script src="vendor/three.min.js"></script>
+<script src="jobs-data.js?v=27"></script>
+<script src="jobs-nesting.js?v=27"></script>
+<script src="jobs-engine.js?v=27"></script>
+<script src="jobs-drawings.js?v=27"></script>
+<script src="jobs-3d.js?v=27"></script>
+<script src="jobs.js?v=27"></script>
+<script>
+(function(){
+  const _tab = tab;
+  tab = function(t){
+    const vj = document.getElementById('vJ');
+    const tj = document.getElementById('tJ');
+    if (vj) vj.hidden = t !== 'j';
+    if (tj) tj.classList.toggle('on', t === 'j');
+    _tab(t);
+    const isJ = t === 'j';
+    ['hud','totEl','focusEl'].forEach(function(id){
+      const el = document.getElementById(id);
+      if (el) el.hidden = isJ;
+    });
+    if (isJ) {
+      const fab = document.querySelector('.fab');
+      if (fab) fab.hidden = true;
+      if (window.ArperoJobs) window.ArperoJobs.render();
+    }
+  };
+  const _R2 = R;
+  R = function(){
+    _R2();
+    const vj = document.getElementById('vJ');
+    if (vj && !vj.hidden && window.ArperoJobs) window.ArperoJobs.render();
+  };
+})();
 </script>
 </body></html>

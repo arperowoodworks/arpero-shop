@@ -1,0 +1,226 @@
+/* Arpero Shop — Jobs (Project Viewer) Module */
+#vJ { padding-bottom: 24px; }
+
+.j-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin: 12px 0 10px; }
+.j-head h2 { margin: 0; font-size: 20px; }
+.j-actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 12px; }
+.j-actions button { flex: 1; min-width: 120px; min-height: 44px; font-size: 15px; }
+
+/* Resume / Pick up card */
+.j-resume {
+  background: linear-gradient(135deg, rgba(201,138,60,.34), rgba(15,82,87,.42)) !important;
+  border: 1.5px solid rgba(255,210,122,.65) !important;
+  cursor: pointer;
+}
+.j-resume-kicker {
+  font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+  color: #ffd27a; margin-bottom: 4px;
+}
+.j-resume-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.j-open-pill {
+  background: #c98a3c !important; color: #1e120a !important; font-weight: 800;
+  padding: 8px 14px; border-radius: 12px; font-size: 14px; white-space: nowrap; border: 0 !important;
+}
+
+/* Search & Job list */
+.j-search { width: 100%; font-size: 16px !important; padding: 11px 14px; margin: 6px 0 10px; }
+.j-card { cursor: pointer; transition: transform .12s ease; }
+.j-card:active { transform: scale(.99); }
+.j-meta { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 13px; color: rgba(255,255,255,.78); margin-top: 6px; }
+#hud[hidden], #totEl[hidden], #focusEl[hidden] { display: none !important; }
+.j-badge {
+  align-self: flex-start; white-space: nowrap;
+  display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 9px;
+  border-radius: 999px; border: 1px solid rgba(255,210,122,.5);
+  background: rgba(201,138,60,.25); color: #ffd27a;
+}
+.j-mini-bar { height: 7px; border-radius: 4px; background: rgba(0,0,0,.35); overflow: hidden; margin-top: 8px; }
+.j-mini-bar i { display: block; height: 100%; background: linear-gradient(90deg, #c98a3c, #ffd27a); }
+
+/* Job detail header + persistent 7-tab bar */
+.j-topbar {
+  display: flex; align-items: center; gap: 8px; margin: 8px 0 8px;
+}
+.j-back { min-height: 40px !important; padding: 0 12px !important; font-size: 14px !important; white-space: nowrap; }
+.j-title-wrap { flex: 1; min-width: 0; }
+.j-title-wrap .name { font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.j-title-wrap .sub { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.j-tabbar {
+  position: sticky; top: 0; z-index: 40;
+  display: flex; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch;
+  padding: 6px 2px 8px; margin: 0 -4px 10px;
+  scrollbar-width: none;
+}
+.j-tabbar::-webkit-scrollbar { display: none; }
+.j-tabbar button {
+  flex: 0 0 auto; min-height: 38px !important; padding: 0 12px !important;
+  font-size: 12px !important; font-weight: 800; letter-spacing: .04em;
+  white-space: nowrap; border-radius: 11px !important;
+  background: rgba(20,14,10,.78) !important; color: rgba(255,255,255,.8) !important;
+  border: 1px solid rgba(255,255,255,.22) !important;
+}
+.j-tabbar button.on {
+  background: #c98a3c !important; color: #1e120a !important;
+  border-color: #ffd27a !important;
+}
+
+/* 3D Viewer */
+.j-3d-wrap {
+  position: relative; width: 100%; height: 340px; border-radius: 18px;
+  overflow: hidden; border: 1.5px solid rgba(255,255,255,.28);
+  background: radial-gradient(circle at 50% 35%, #2b241e, #15120f);
+  touch-action: none; user-select: none; -webkit-user-select: none;
+}
+@media (min-width: 720px) { .j-3d-wrap { height: 460px; } }
+.j-3d-wrap canvas { width: 100% !important; height: 100% !important; display: block; touch-action: none; }
+.j-3d-overlay {
+  position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+}
+.j-3d-hud-top {
+  position: absolute; top: 8px; left: 8px; right: 8px;
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 6px;
+  pointer-events: none;
+}
+.j-3d-chip {
+  pointer-events: auto;
+  background: rgba(18,12,8,.78); color: #fff; font-size: 12px; font-weight: 700;
+  padding: 5px 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,.22);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+.j-3d-hint {
+  position: absolute; bottom: 8px; left: 8px; right: 8px; text-align: center;
+  font-size: 11px; color: rgba(255,255,255,.72); pointer-events: none;
+  text-shadow: 0 1px 2px #000;
+}
+.j-3d-bar {
+  display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0;
+}
+.j-3d-bar button {
+  flex: 1 1 auto; min-width: 58px; min-height: 38px !important; padding: 0 10px !important;
+  font-size: 13px !important; font-weight: 700;
+}
+.j-3d-bar button.on {
+  background: rgba(201,138,60,.88) !important; color: #1e120a !important;
+  border-color: #ffd27a !important;
+}
+.j-explode-box {
+  background: rgba(201,138,60,.18); border: 1px solid rgba(255,210,122,.5);
+  border-radius: 14px; padding: 10px 12px; margin: 8px 0;
+}
+.j-explode-box label {
+  display: flex; justify-content: space-between; font-size: 13px; font-weight: 800;
+  color: #ffd27a; margin-bottom: 4px;
+}
+
+/* Assembly list below 3D */
+.j-asm-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 12px; border-radius: 14px; margin: 6px 0;
+  background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18);
+  cursor: pointer;
+}
+.j-asm-item.sel {
+  border-color: #ffd27a; background: rgba(201,138,60,.22);
+}
+.j-asm-code {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 34px; height: 34px; border-radius: 9px;
+  background: #c98a3c; color: #1e120a; font-weight: 800; font-size: 13px;
+}
+.j-asm-item button { min-height: 36px !important; padding: 0 10px !important; font-size: 12px !important; }
+
+/* Technical SVG Drawings (crisp black-on-white shop paper) */
+.j-sheet {
+  background: #fff !important; color: #111 !important;
+  border-radius: 14px; padding: 10px; margin: 10px 0;
+  border: 2px solid #222 !important; box-shadow: 0 6px 20px rgba(0,0,0,.3);
+  overflow-x: auto; -webkit-overflow-scrolling: touch;
+}
+.j-sheet-title {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  border-bottom: 1.5px solid #111; padding-bottom: 6px; margin-bottom: 8px;
+  font-size: 13px; font-weight: 800; color: #111 !important;
+}
+.j-sheet-title span { color: #555 !important; font-weight: 600; font-size: 11px; }
+.j-sheet svg { width: 100%; height: auto; display: block; }
+
+/* Lists & Accordions */
+.j-pills {
+  display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 8px;
+  -webkit-overflow-scrolling: touch; scrollbar-width: none;
+}
+.j-pills::-webkit-scrollbar { display: none; }
+.j-pills button {
+  flex: 0 0 auto; min-height: 36px !important; padding: 0 12px !important;
+  font-size: 13px !important; border-radius: 999px !important;
+}
+.j-pills button.on {
+  background: #c98a3c !important; color: #1e120a !important; border-color: #ffd27a !important;
+}
+
+.j-acc {
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22);
+  border-radius: 14px; margin: 8px 0; overflow: hidden;
+}
+.j-acc summary {
+  padding: 12px 14px !important; font-size: 15px !important; font-weight: 700;
+  display: flex; justify-content: space-between; align-items: center; list-style: none;
+}
+.j-acc summary::-webkit-details-marker { display: none; }
+.j-tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 0 8px 10px; }
+.j-tbl {
+  width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 340px;
+}
+.j-tbl th {
+  text-align: left; font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em;
+  color: #ffd27a; padding: 6px 5px; border-bottom: 1px solid rgba(255,255,255,.25);
+  white-space: nowrap;
+}
+.j-tbl td {
+  padding: 7px 5px; border-bottom: 1px solid rgba(255,255,255,.12);
+  vertical-align: middle; color: #fff;
+}
+.j-tbl tr.done td { opacity: .55; text-decoration: line-through; }
+.j-chk {
+  width: 22px; height: 22px; accent-color: #c98a3c; cursor: pointer; margin: 0;
+}
+
+/* CNC / Nesting */
+.j-warn {
+  background: rgba(230,150,40,.22); border: 1px solid rgba(255,200,100,.6);
+  border-radius: 12px; padding: 9px 12px; font-size: 12.5px; color: #ffe6b8; margin: 8px 0;
+}
+.j-cnc-ctrl {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0;
+}
+.j-cnc-ctrl label { font-size: 12px; color: rgba(255,255,255,.8); display: block; }
+.j-sheet-btns { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+.j-sheet-btns button { min-height: 36px !important; padding: 0 11px !important; font-size: 12.5px !important; }
+.j-sheet-btns button.on { background: #c98a3c !important; color: #1e120a !important; border-color: #ffd27a !important; }
+
+/* Pricing & Files */
+.j-price-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,.12); font-size: 14px;
+}
+.j-price-row input { width: 92px !important; padding: 6px 8px !important; text-align: right; }
+.j-file-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.14);
+}
+.j-file-row:last-child { border-bottom: 0; }
+
+/* Dialogs */
+#jBuildDlg, #jImpDlg { max-height: 92vh; max-height: 92dvh; overflow: auto; max-width: 520px; width: 95%; }
+.j-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.j-grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+.j-asm-draft {
+  background: rgba(0,0,0,.25); border: 1px solid rgba(255,255,255,.2);
+  border-radius: 12px; padding: 10px; margin: 8px 0;
+}
+
+/* Compact 9-item bottom nav on narrow iPhones (390px) */
+nav.tabs { left: 8px !important; right: 8px !important; padding: 6px 2px !important; }
+nav.tabs button { font-size: 9.5px !important; letter-spacing: -0.02em; padding: 4px 0 !important; }
+nav.tabs .tic { width: 22px; height: 22px; }
