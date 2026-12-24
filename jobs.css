@@ -242,9 +242,10 @@ nav.tabs .tic { width: 22px; height: 22px; }
 .jf-mini.jf-ok{border-color:rgba(120,220,150,.8)!important} .jf-mini.jf-tight{border-color:rgba(255,200,90,.85)!important} .jf-mini.jf-over{border-color:rgba(255,110,95,.9)!important}
 .jf-sw-title{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#ffd27a;margin:6px 0 4px}
 .jf-sws{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.jf-sw{position:relative;min-height:58px!important;border-radius:12px!important;border:2px solid rgba(255,255,255,.35)!important;padding:0!important;overflow:hidden}
-.jf-sw.on{border-color:#ffd27a!important;box-shadow:0 0 0 3px rgba(255,210,122,.55)}
-.jf-sw span{position:absolute;left:0;right:0;bottom:0;font-size:10.5px;font-weight:700;line-height:1.15;padding:3px 2px;background:rgba(0,0,0,.55);color:#fff!important;text-align:center}
+.jf-sw{position:relative;background-color:var(--sw,#c8a165)!important;background-image:none!important;min-height:58px!important;border-radius:12px!important;border:2px solid rgba(255,255,255,.35)!important;padding:0!important;overflow:hidden}
+.jf-sw.stain{background-image:repeating-linear-gradient(90deg,rgba(60,30,10,.10) 0 1px,rgba(255,235,200,.07) 1px 3px,rgba(60,30,10,.05) 3px 5px,transparent 5px 9px),linear-gradient(180deg,rgba(255,255,255,.10),rgba(0,0,0,.10))!important}
+.jf-sw.on,.jf-sw.on:hover{background-color:var(--sw,#c8a165)!important;border-color:#ffd27a!important;box-shadow:0 0 0 3px rgba(255,210,122,.55)}
+.jf-sw span{z-index:1;position:absolute;left:0;right:0;bottom:0;font-size:10.5px;font-weight:700;line-height:1.15;padding:3px 2px;background:rgba(0,0,0,.55);color:#fff!important;text-align:center}
 .jf-custom{display:grid;grid-template-columns:1fr 1.4fr auto;gap:8px;align-items:end;margin-top:8px}
 .jf-chip{display:inline-block;width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.6);margin-left:auto;margin-right:8px}
 .jf-info{border-bottom:1px solid rgba(255,255,255,.12)}
@@ -260,3 +261,11 @@ nav.tabs .tic { width: 22px; height: 22px; }
 #vJ select,#jBuildDlg select{background-color:rgba(20,20,20,.55)!important;color:#fff!important;-webkit-text-fill-color:#fff}
 #vJ select option,#jBuildDlg select option{color:#111;-webkit-text-fill-color:#111;background:#fff}
 #vJ select,#jBuildDlg select{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' stroke='white' stroke-width='2' fill='none'/></svg>")!important;background-repeat:no-repeat!important;background-position:right 12px center!important;padding-right:32px!important}
+
+/* v29: job dialogs need an opaque backdrop-free surface so the page behind doesn't show through */
+#jBuildDlg, #jImpDlg, #jEditDlg { background: linear-gradient(160deg,#3a2616,#2a1c12 60%,#22302c) !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+#jBuildDlg::backdrop, #jImpDlg::backdrop, #jEditDlg::backdrop { background: rgba(0,0,0,.6); }
+/* v29: on phones, size the 3D view so the view/toggle rows sit above the bottom nav on first view */
+@media (max-width: 719px) { .j-3d-wrap { height: clamp(220px, calc(100vh - 480px - env(safe-area-inset-bottom)), 340px); height: clamp(220px, calc(100dvh - 480px - env(safe-area-inset-bottom)), 340px); } }
+#vJ { padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
+.jf-mini{white-space:nowrap;font-size:13.5px}

@@ -104,9 +104,9 @@
     const P = Fit();
     const sel = c => cur && cur.name === c.name;
     let h = '<div class="jf-sw-title">Paint</div><div class="jf-sws">';
-    P.PAINTS.forEach(c => { h += '<button type="button" class="jf-sw' + (sel(c) ? ' on' : '') + '" style="background:' + c.hex + '" title="' + esc(c.name) + '" aria-label="' + esc(c.name) + '" onclick="' + call('setColor', [scope, key, 'paint', c.name, c.hex]) + '"><span>' + esc(c.name) + '</span></button>'; });
+    P.PAINTS.forEach(c => { h += '<button type="button" class="jf-sw' + (sel(c) ? ' on' : '') + '" style="--sw:' + c.hex + '" title="' + esc(c.name) + '" aria-label="' + esc(c.name) + '" onclick="' + call('setColor', [scope, key, 'paint', c.name, c.hex]) + '"><span>' + esc(c.name) + '</span></button>'; });
     h += '</div><div class="jf-sw-title">Stain</div><div class="jf-sws">';
-    P.STAINS.forEach(c => { h += '<button type="button" class="jf-sw' + (sel(c) ? ' on' : '') + '" style="background:' + c.hex + '" title="' + esc(c.name) + '" aria-label="' + esc(c.name) + '" onclick="' + call('setColor', [scope, key, 'stain', c.name, c.hex]) + '"><span>' + esc(c.name) + '</span></button>'; });
+    P.STAINS.forEach(c => { h += '<button type="button" class="jf-sw stain' + (sel(c) ? ' on' : '') + '" style="--sw:' + c.hex + '" title="' + esc(c.name) + '" aria-label="' + esc(c.name) + '" onclick="' + call('setColor', [scope, key, 'stain', c.name, c.hex]) + '"><span>' + esc(c.name) + '</span></button>'; });
     h += '</div><div class="jf-custom"><label class="jf-lbl">Custom color<input type="color" value="' + esc(cur && cur.hex ? cur.hex : '#c8a165') + '" onchange="' + call('setColor', [scope, key, cur && cur.type === 'paint' ? 'paint' : 'stain', 'Custom']).replace(/\)$/, ',this.value)') + '"></label>';
     h += '<label class="jf-lbl">Custom as<select onchange="' + call('setColorType', [scope, key]).replace(/\)$/, ',this.value)') + '"><option value="stain" ' + (!cur || cur.type !== 'paint' ? 'selected' : '') + '>Stain (wood grain shows)</option><option value="paint" ' + (cur && cur.type === 'paint' ? 'selected' : '') + '>Paint (solid)</option></select></label>';
     h += '<button type="button" style="min-height:38px;font-size:13px" onclick="' + call('setColor', [scope, key, '', '', '']) + '">Natural</button></div>';
