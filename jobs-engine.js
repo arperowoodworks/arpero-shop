@@ -90,19 +90,37 @@
     return map[j] || j || 'Pocket screws';
   }
 
-  function generateCabinet(a, parts3d, partsList, hardware, doorFronts, drawerOrders) {
-    const T = a.boxThickness;
-    const BT = a.backThickness;
-    const ffT = a.faceFrame ? a.faceFrameThickness : 0;
+  function generateCabinet(a, parts3d, partsList, hardware, doorFronts, drawerOrders, st) {
+    st = st || {};
+    const Fit = window.ArperoJobsFit;
+    const act = (m, nom) => Fit ? Fit.actualThickness(m, st, nom) : nom;
+    const style = Fit ? Fit.resolveStyle(a._job || {}, a) : null;
+    const boxMat = style ? style.boxMaterial : a.boxMaterial;
+    const ffMat = style ? style.faceFrameMaterial : a.frontMaterial;
+    const frMat = style ? style.frontMaterial : a.frontMaterial;
+    a.boxMaterial = boxMat; a.frontMaterial = frMat; a._style = style;
+
+    const T = act(boxMat, a.boxThickness);
+    const BT = act(a.backMaterial, a.backThickness);
+    const FTH = a.faceFrame ? act(ffMat, a.faceFrameThickness) : 0;
+    const ffT = FTH;
     const ffW = a.faceFrame ? a.faceFrameWidth : 0;
+    const FT = +st.frontThickness || 0.75;
     const boxD = r3(a.d - ffT);
     const boxW = a.w;
     const boxH = a.h;
     const tkH = a.toeKick ? a.toeKickH : 0;
     const tkD = a.toeKick ? a.toeKickD : 0;
     const innerW = r3(boxW - 2 * T);
-    const dadoAdd = a.joinery === 'dado' ? 0.5 : 0;
+    const J = a.joinery;
+    const dadoDepth = +st.dadoDepth || 0.25;
+    const rabbetDepth = +st.rabbetDepth || 0.375;
+    const backInset = +st.backInset || 0;
     const cx = a.x, cy = a.y, cz = a.z;
+    // horizontal panel length between sides, by joinery
+    const panelLen = J === 'dado' ? innerW + 2 * dadoDepth : J === 'rabbet' ? innerW + 2 * Math.min(rabbetDepth, T * 0.6) : innerW;
+    const panelNote = J === 'dado' ? ('Fits 1/4" dadoes ' + fmtFrac(dadoDepth) + ' deep each side (adds ' + fmtFrac(2 * dadoDepth) + ')')
+      : J === 'rabbet' ? 'Fits rabbets in sides' : J === 'dowel' ? 'Doweled between sides' : 'Pocket-screwed between sides';
 
     function addPart(name, category, w, l, t, matl, role, pos, size, explode, joinNote, extra) {
       const key = a.code + ':' + name;
@@ -124,53 +142,58 @@
     }
 
     const tkNote = tkH ? (', ' + fmtFrac(tkH) + 'x' + fmtFrac(tkD) + ' toe-kick notch') : '';
-    const sideJoin = a.joinery === 'dado'
-      ? ('1/4" dadoes for bottom/top, 1/4"x3/8" back rabbet' + tkNote)
-      : ('Pocket-hole joinery' + tkNote);
+    const sideJoin = J === 'dado'
+      ? ('1/4" dadoes ' + fmtFrac(dadoDepth) + ' deep for bottom/top, back rabbet' + tkNote)
+      : (J === 'dowel' ? 'Doweled joinery' : 'Pocket-hole joinery') + tkNote;
 
-    addPart('Left Side', 'End/side panels', boxD, boxH, T, a.boxMaterial, 'box',
+    addPart('Left Side', 'End/side panels', boxD, boxH, T, boxMat, 'box',
       [cx + T/2, cy + boxH/2, cz + boxD/2], [T, boxH, boxD], [-6, 0, 0], sideJoin);
-    addPart('Right Side', 'End/side panels', boxD, boxH, T, a.boxMaterial, 'box',
+    addPart('Right Side', 'End/side panels', boxD, boxH, T, boxMat, 'box',
       [cx + boxW - T/2, cy + boxH/2, cz + boxD/2], [T, boxH, boxD], [6, 0, 0], sideJoin);
 
-    const botW = r3(innerW + dadoAdd);
+    const botD = r3(boxD - BT - backInset);
     const botY = cy + tkH + T/2;
-    addPart('Bottom Panel', 'Box parts', r3(boxD - BT), botW, T, a.boxMaterial, 'box',
-      [cx + boxW/2, botY, cz + BT + (boxD - BT)/2], [innerW, T, boxD - BT], [0, -4, 0],
-      a.joinery === 'dado' ? 'Sits in 1/4" side dadoes' : 'Pocket-screwed between sides');
+    addPart('Bottom Panel', 'Box parts', botD, panelLen, T, boxMat, 'box',
+      [cx + boxW/2, botY, cz + BT + backInset + botD/2], [innerW, T, botD], [0, -4, 0], panelNote);
 
     if (a.subtype === 'upper' || a.subtype === 'tall') {
-      addPart('Top Panel', 'Box parts', r3(boxD - BT), botW, T, a.boxMaterial, 'box',
-        [cx + boxW/2, cy + boxH - T/2, cz + BT + (boxD - BT)/2], [innerW, T, boxD - BT], [0, 5, 0],
-        a.joinery === 'dado' ? 'Sits in 1/4" side dadoes' : 'Pocket-screwed between sides');
+      addPart('Top Panel', 'Box parts', botD, panelLen, T, boxMat, 'box',
+        [cx + boxW/2, cy + boxH - T/2, cz + BT + backInset + botD/2], [innerW, T, botD], [0, 5, 0], panelNote);
     } else {
       const strW = 4;
-      addPart('Front Top Stretcher', 'Box parts', strW, innerW, T, a.boxMaterial, 'box',
+      addPart('Front Top Stretcher', 'Box parts', strW, innerW, T, boxMat, 'box',
         [cx + boxW/2, cy + boxH - T/2, cz + boxD - strW/2], [innerW, T, strW], [0, 5, 2], 'Pocket-screwed flush to top');
-      addPart('Rear Top Stretcher', 'Box parts', strW, innerW, T, a.boxMaterial, 'box',
-        [cx + boxW/2, cy + boxH - T/2, cz + BT + strW/2], [innerW, T, strW], [0, 5, -2], 'Pocket-screwed flush to top');
+      addPart('Rear Top Stretcher', 'Box parts', strW, innerW, T, boxMat, 'box',
+        [cx + boxW/2, cy + boxH - T/2, cz + BT + backInset + strW/2], [innerW, T, strW], [0, 5, -2], 'Pocket-screwed flush to top');
     }
 
     if (tkH > 0) {
-      addPart('Toe Kick Board', 'Box parts', tkH, innerW, T, a.boxMaterial, 'toe_kick',
+      addPart('Toe Kick Board', 'Box parts', tkH, innerW, T, boxMat, 'toe_kick',
         [cx + boxW/2, cy + tkH/2, cz + boxD - tkD - T/2], [innerW, tkH, T], [0, -5, 4],
         'Recessed ' + fmtFrac(tkD) + ' from box front');
     }
 
     const backH = r3(boxH - tkH);
-    const backW = r3(a.joinery === 'dado' ? innerW + 0.5 : boxW - 0.125);
+    let backW, backNote, backZ;
+    if (J === 'dado') {
+      backW = r3(innerW + 2 * rabbetDepth); backNote = 'Sits in ' + fmtFrac(rabbetDepth) + ' deep rabbets in sides';
+      backZ = cz + backInset + BT/2;
+    } else {
+      backW = r3(boxW - 0.125); backNote = 'Applied to rear, glued & stapled/screwed';
+      backZ = cz + BT/2; // applied inside the rear of the box (flush with back edges)
+      if (backInset > 0) { backW = r3(innerW); backZ = cz + backInset + BT/2; backNote = 'Inset ' + fmtFrac(backInset) + ' into box'; }
+    }
     addPart('Back Panel', 'Backs & bottoms', backW, backH, BT, a.backMaterial, 'back',
-      [cx + boxW/2, cy + tkH + backH/2, cz + BT/2], [boxW - 0.2, backH, BT], [0, 0, -7],
-      a.joinery === 'dado' ? 'Sits in 1/4"x3/8" rabbet' : 'Glued & stapled/screwed to rear');
-    addPart('Top Nailer Strip', 'Box parts', 3.5, innerW, T, a.boxMaterial, 'box',
-      [cx + boxW/2, cy + boxH - T - 1.75, cz + BT + T/2], [innerW, 3.5, T], [0, 2, -4], 'For wall stud mounting');
+      [cx + boxW/2, cy + tkH + backH/2, backZ], [backW, backH, BT], [0, 0, -7], backNote);
+    addPart('Top Nailer Strip', 'Box parts', 3.5, innerW, T, boxMat, 'box',
+      [cx + boxW/2, cy + boxH - T - 1.75, cz + Math.max(BT, backInset) + T/2], [innerW, 3.5, T], [0, 2, -4], 'For wall stud mounting');
 
     const usableH = boxH - tkH - 2 * T;
     for (let s = 0; s < a.shelves; s++) {
       const sy = cy + tkH + T + (usableH * (s + 1)) / (a.shelves + 1);
-      const shelfD = r3(boxD - BT - 1.25);
-      addPart('Adjustable Shelf ' + (s + 1), 'Shelves & stretchers', shelfD, r3(innerW - 0.125), T, a.boxMaterial, 'shelf',
-        [cx + boxW/2, sy, cz + BT + shelfD/2], [innerW - 0.125, T, shelfD], [0, (s - (a.shelves-1)/2)*2, 4],
+      const shelfD = r3(boxD - BT - backInset - 1.25);
+      addPart('Adjustable Shelf ' + (s + 1), 'Shelves & stretchers', shelfD, r3(innerW - 0.125), T, boxMat, 'shelf',
+        [cx + boxW/2, sy, cz + BT + backInset + shelfD/2], [innerW - 0.125, T, shelfD], [0, (s - (a.shelves-1)/2)*2, 4],
         '5mm shelf pin holes (32mm spacing)');
     }
 
@@ -182,84 +205,90 @@
     if (a.faceFrame) {
       const ffH = r3(boxH - tkH);
       const ffZ = cz + boxD + ffT/2;
-      addPart('Face Frame Left Stile', 'Face frames & legs', ffW, ffH, ffT, a.frontMaterial, 'face_frame',
-        [cx + ffW/2, cy + tkH + ffH/2, ffZ], [ffW, ffH, ffT], [-3, 0, 5], 'Pocket-screwed to rails & box');
-      addPart('Face Frame Right Stile', 'Face frames & legs', ffW, ffH, ffT, a.frontMaterial, 'face_frame',
-        [cx + boxW - ffW/2, cy + tkH + ffH/2, ffZ], [ffW, ffH, ffT], [3, 0, 5], 'Pocket-screwed to rails & box');
-      addPart('Face Frame Top Rail', 'Face frames & legs', ffW, r3(boxW - 2*ffW), ffT, a.frontMaterial, 'face_frame',
-        [cx + boxW/2, cy + boxH - ffW/2, ffZ], [boxW - 2*ffW, ffW, ffT], [0, 3, 5], 'Pocket-screwed to stiles');
-      addPart('Face Frame Bottom Rail', 'Face frames & legs', ffW, r3(boxW - 2*ffW), ffT, a.frontMaterial, 'face_frame',
-        [cx + boxW/2, cy + tkH + ffW/2, ffZ], [boxW - 2*ffW, ffW, ffT], [0, -3, 5], 'Pocket-screwed to stiles');
+      const railLen = J === 'dowel' ? r3(boxW - 2*ffW) : r3(boxW - 2*ffW);
+      addPart('Face Frame Left Stile', 'Face frames & legs', ffW, ffH, ffT, ffMat, 'face_frame',
+        [cx + ffW/2, cy + tkH + ffH/2, ffZ], [ffW, ffH, ffT], [-3, 0, 5], J === 'dowel' ? 'Doweled to rails' : 'Pocket-screwed to rails & box');
+      addPart('Face Frame Right Stile', 'Face frames & legs', ffW, ffH, ffT, ffMat, 'face_frame',
+        [cx + boxW - ffW/2, cy + tkH + ffH/2, ffZ], [ffW, ffH, ffT], [3, 0, 5], J === 'dowel' ? 'Doweled to rails' : 'Pocket-screwed to rails & box');
+      addPart('Face Frame Top Rail', 'Face frames & legs', ffW, railLen, ffT, ffMat, 'face_frame',
+        [cx + boxW/2, cy + boxH - ffW/2, ffZ], [boxW - 2*ffW, ffW, ffT], [0, 3, 5], J === 'dowel' ? 'Doweled to stiles' : 'Pocket-screwed to stiles');
+      addPart('Face Frame Bottom Rail', 'Face frames & legs', ffW, railLen, ffT, ffMat, 'face_frame',
+        [cx + boxW/2, cy + tkH + ffW/2, ffZ], [boxW - 2*ffW, ffW, ffT], [0, -3, 5], J === 'dowel' ? 'Doweled to stiles' : 'Pocket-screwed to stiles');
     }
 
-    const frontZ = cz + boxD + ffT + 0.375;
+    const frontZ = cz + boxD + ffT + FT/2;
+    const gap = st.frontGap != null ? +st.frontGap : 0.125;
+    const ov = a.overlay;
 
     if (a.drawerCount > 0) {
       const n = a.drawerCount;
       const weights = n === 3 ? [0.22, 0.39, 0.39] : (n === 4 ? [0.18, 0.24, 0.29, 0.29] : Array(n).fill(1/n));
       let curY = openTopY;
-      const gap = 0.125;
-      const drwW = r3(openW + 2 * a.overlay);
-      const dBoxW = r3(openW - 1.0);
-      const dBoxD = r3(Math.min(21, boxD - 2.5));
+      const drwW = r3(openW + 2 * ov);
+      const sideClr = st.slideClearSide != null ? +st.slideClearSide : 0.5;
+      const DT = act('1/2" Birch Ply', 0.5);
+      const dBoxW = r3(openW - 2 * sideClr);
+      const dBoxD = r3(Math.min(21, boxD - (st.slideRearClear != null ? +st.slideRearClear : 1) - 1.5));
+      const mount = st.drawerMount === 'side' ? 'side-mount' : 'undermount';
 
       for (let i = 0; i < n; i++) {
         const segH = openH * weights[i];
-        const fH = r3(segH + (i === 0 ? a.overlay : -gap/2) + (i === n - 1 ? a.overlay : -gap/2));
+        const fH = r3(segH + (i === 0 ? ov : -gap/2) + (i === n - 1 ? ov : -gap/2));
         const fCenterY = curY - segH/2;
         curY -= segH;
 
-        const dBoxH = r3(Math.max(3.5, Math.min(9.5, segH - 1.5)));
-        addPart('Drawer Front ' + (i + 1), 'Doors & drawer fronts', drwW, fH, 0.75, a.frontMaterial, 'drawer_front',
-          [cx + boxW/2, fCenterY, frontZ], [drwW, fH, 0.75], [0, 0, 10 + i*1.5],
-          a.doorStyle.toUpperCase() + ' profile, ' + fmtFrac(a.overlay) + ' overlay', { doorStyle: a.doorStyle });
+        let dBoxH = Math.max(3.0, Math.min(9.5, segH - 1.5));
+        if (mount === 'undermount') dBoxH = Math.min(dBoxH, fH - ov - (st.slideClearUnder != null ? +st.slideClearUnder : 0.5));
+        dBoxH = r3(Math.max(2.5, dBoxH));
+        addPart('Drawer Front ' + (i + 1), 'Doors & drawer fronts', drwW, fH, FT, frMat, 'drawer_front',
+          [cx + boxW/2, fCenterY, frontZ], [drwW, fH, FT], [0, 0, 10 + i*1.5],
+          a.doorStyle.toUpperCase() + ' profile, ' + fmtFrac(ov) + ' overlay, ' + fmtFrac(gap) + ' gaps', { doorStyle: a.doorStyle });
 
-        doorFronts.push({ cab: a.code, item: 'Drawer Front ' + (i + 1), style: a.doorStyle, w: drwW, h: fH, t: 0.75, matl: a.frontMaterial, qty: 1 });
+        doorFronts.push({ cab: a.code, item: 'Drawer Front ' + (i + 1), style: a.doorStyle, w: drwW, h: fH, t: FT, matl: frMat, qty: 1 });
 
         const dMat = '1/2" Birch Ply';
-        addPart('Drawer ' + (i+1) + ' Sides (L/R)', 'Drawer boxes', dBoxH, dBoxD, 0.5, dMat, 'drawer_box',
-          [cx + boxW/2 - dBoxW/2 + 0.25, fCenterY, cz + boxD - dBoxD/2 - 0.5], [0.5, dBoxH, dBoxD], [-2, 0, 6], '2 pcs — 1/4" bottom dado');
+        addPart('Drawer ' + (i+1) + ' Sides (L/R)', 'Drawer boxes', dBoxH, dBoxD, DT, dMat, 'drawer_box',
+          [cx + boxW/2 - dBoxW/2 + DT/2, fCenterY, cz + boxD - dBoxD/2 - 0.5], [DT, dBoxH, dBoxD], [-2, 0, 6], '2 pcs — 1/4" bottom dado');
         parts3d.push({
           key: a.code + ':Drawer ' + (i+1) + ' Right Side', asmId: a.id, cab: a.code, name: 'Drawer ' + (i+1) + ' Right Side',
           category: 'Drawer boxes', role: 'drawer_box', matl: dMat,
-          pos: [cx + boxW/2 + dBoxW/2 - 0.25, fCenterY, cz + boxD - dBoxD/2 - 0.5],
-          size: [0.5, dBoxH, dBoxD], explode: [2, 0, 6], joinery: a.joinery, joinNote: ''
+          pos: [cx + boxW/2 + dBoxW/2 - DT/2, fCenterY, cz + boxD - dBoxD/2 - 0.5],
+          size: [DT, dBoxH, dBoxD], explode: [2, 0, 6], joinery: a.joinery, joinNote: ''
         });
         partsList[partsList.length - 1].qty = 2;
 
-        addPart('Drawer ' + (i+1) + ' Front/Back', 'Drawer boxes', dBoxH, r3(dBoxW - 1), 0.5, dMat, 'drawer_box',
-          [cx + boxW/2, fCenterY, cz + boxD - dBoxD - 0.25], [dBoxW - 1, dBoxH, 0.5], [0, 0, 4], '2 pcs — pocket screw / rabbet');
+        addPart('Drawer ' + (i+1) + ' Front/Back', 'Drawer boxes', dBoxH, r3(dBoxW - 2 * DT), DT, dMat, 'drawer_box',
+          [cx + boxW/2, fCenterY, cz + boxD - dBoxD - 0.25], [dBoxW - 2 * DT, dBoxH, DT], [0, 0, 4], '2 pcs — between sides');
         partsList[partsList.length - 1].qty = 2;
 
-        addPart('Drawer ' + (i+1) + ' Bottom', 'Backs & bottoms', r3(dBoxW - 0.5), r3(dBoxD - 0.5), 0.25, a.backMaterial, 'drawer_box',
-          [cx + boxW/2, fCenterY - dBoxH/2 + 0.375, cz + boxD - dBoxD/2 - 0.5], [dBoxW - 0.5, 0.25, dBoxD - 0.5], [0, -1.5, 5], 'Captive in 1/4" dado');
+        addPart('Drawer ' + (i+1) + ' Bottom', 'Backs & bottoms', r3(dBoxW - 2 * DT + 0.5), r3(dBoxD - 2 * DT + 0.5), act(a.backMaterial, 0.25), a.backMaterial, 'drawer_box',
+          [cx + boxW/2, fCenterY - dBoxH/2 + 0.375, cz + boxD - dBoxD/2 - 0.5], [dBoxW - 2 * DT + 0.5, 0.25, dBoxD - 2 * DT + 0.5], [0, -1.5, 5], 'Captive in 1/4" dado');
 
-        drawerOrders.push({ cab: a.code, num: i + 1, boxW: dBoxW, boxD: dBoxD, boxH: dBoxH, slideLen: dBoxD >= 20 ? 21 : 18, matl: dMat });
+        drawerOrders.push({ cab: a.code, num: i + 1, boxW: dBoxW, boxD: dBoxD, boxH: dBoxH, slideLen: dBoxD >= 20 ? 21 : 18, matl: dMat, mount });
       }
     }
 
     if (a.doorCount > 0) {
       const n = a.doorCount;
-      const gap = 0.125;
-      const totalDoorW = r3(openW + 2 * a.overlay);
+      const totalDoorW = r3(openW + 2 * ov);
       const eachW = r3((totalDoorW - (n - 1) * gap) / n);
-      const doorH = r3(openH + 2 * a.overlay);
+      const doorH = r3(openH + 2 * ov);
       for (let i = 0; i < n; i++) {
         const dx = cx + (boxW - totalDoorW)/2 + i * (eachW + gap) + eachW/2;
         const dy = openBotY + openH/2;
         const ex = n === 2 ? (i === 0 ? -3 : 3) : 0;
         const dName = n > 1 ? ('Door ' + (i === 0 ? 'Left' : 'Right')) : 'Door';
-        addPart(dName, 'Doors & drawer fronts', eachW, doorH, 0.75, a.frontMaterial, 'door',
-          [dx, dy, frontZ], [eachW, doorH, 0.75], [ex, 0, 10],
-          a.doorStyle.toUpperCase() + ' door, ' + fmtFrac(a.overlay) + ' overlay', { doorStyle: a.doorStyle });
+        addPart(dName, 'Doors & drawer fronts', eachW, doorH, FT, frMat, 'door',
+          [dx, dy, frontZ], [eachW, doorH, FT], [ex, 0, 10],
+          a.doorStyle.toUpperCase() + ' door, ' + fmtFrac(ov) + ' overlay, ' + fmtFrac(gap) + ' gap', { doorStyle: a.doorStyle });
 
-        doorFronts.push({ cab: a.code, item: n > 1 ? ('Door ' + (i === 0 ? 'L' : 'R')) : 'Door', style: a.doorStyle, w: eachW, h: doorH, t: 0.75, matl: a.frontMaterial, qty: 1 });
+        doorFronts.push({ cab: a.code, item: n > 1 ? ('Door ' + (i === 0 ? 'L' : 'R')) : 'Door', style: a.doorStyle, w: eachW, h: doorH, t: FT, matl: frMat, qty: 1 });
       }
     }
 
     if (a.doorCount > 0) {
       const hingesPerDoor = a.h > 42 ? 3 : 2;
-      hardware.push({ cab: a.code, item: 'Soft-close Euro Hinges (' + fmtFrac(a.overlay) + ' overlay)', qty: a.doorCount * hingesPerDoor, unit: 'pcs', kind: 'hinge' });
+      hardware.push({ cab: a.code, item: 'Soft-close Euro Hinges (' + fmtFrac(ov) + ' overlay)', qty: a.doorCount * hingesPerDoor, unit: 'pcs', kind: 'hinge' });
       hardware.push({ cab: a.code, item: 'Door Pulls / Knobs', qty: a.doorCount, unit: 'pcs', kind: 'pull' });
       if (a.doorStyle === 'glass') {
         const glassSqFt = r3((openW * openH) / 144);
@@ -267,13 +296,15 @@
       }
     }
     if (a.drawerCount > 0) {
-      hardware.push({ cab: a.code, item: '21" Soft-close Undermount Drawer Slides', qty: a.drawerCount, unit: 'pairs', kind: 'slidePair' });
+      const under = st.drawerMount !== 'side';
+      hardware.push({ cab: a.code, item: (under ? 'Undermount' : 'Side-mount') + ' Soft-close Drawer Slides (' + fmtFrac(sideClrOf(st)) + ' side clearance)', qty: a.drawerCount, unit: 'pairs', kind: 'slidePair' });
       hardware.push({ cab: a.code, item: 'Drawer Pulls', qty: a.drawerCount, unit: 'pcs', kind: 'pull' });
     }
     if (a.shelves > 0) {
       hardware.push({ cab: a.code, item: '5mm Spoon Shelf Pins', qty: a.shelves * 4, unit: 'pcs', kind: 'shelfPin' });
     }
   }
+  function sideClrOf(st) { return st && st.slideClearSide != null ? +st.slideClearSide : 0.5; }
 
   function generateFurniture(a, parts3d, partsList, hardware) {
     const cx = a.x, cy = a.y, cz = a.z;
@@ -365,8 +396,39 @@
     hardware.push({ cab: a.code, item: '3/8" Fluted Hardwood Dowels', qty: 24, unit: 'pcs', kind: 'consumables' });
   }
 
+  function finishSummary(job, assemblies, partsList, parts3d) {
+    const Fit = window.ArperoJobsFit;
+    const rows = [];
+    let areaSqIn = 0;
+    parts3d.forEach(p => {
+      const s = p.size.slice().sort((a, b) => b - a);
+      areaSqIn += 2 * s[0] * s[1] + 2 * s[0] * s[2] * 0.25;
+    });
+    const sqft = Math.round(areaSqIn / 144 * 1.15 * 10) / 10; // +15% edges/waste
+    const labels = {};
+    assemblies.forEach(a => {
+      if (a.kind === 'filler') return;
+      const s = Fit.resolveStyle(job, a);
+      const desc = c => c ? ((c.type === 'paint' ? 'Paint: ' : 'Stain: ') + (c.name || c.hex)) : 'Natural';
+      const key = a.code;
+      labels[key] = { box: s.boxMaterial, faceFrame: s.faceFrameMaterial, fronts: s.frontMaterial, interior: desc(s.interior), exterior: desc(s.exterior), doors: desc(s.doors), product: s.finishProduct };
+      rows.push({ code: a.code, name: a.name, info: labels[key] });
+    });
+    const fp = (job.pricing && job.pricing.finish) || {};
+    const coverage = +fp.coverage || 100; // sq ft per quart per coat
+    const coats = +fp.coats || 2;
+    const priceQt = fp.pricePerQt != null ? +fp.pricePerQt : 25;
+    const quarts = Math.max(sqft > 0 ? 1 : 0, Math.ceil((sqft * coats) / coverage));
+    const product = (job.finish && job.finish.product) || '';
+    return { rows, sqft, coverage, coats, priceQt, quarts, cost: quarts * priceQt, product };
+  }
+
   function generate(job) {
+    const Fit = window.ArperoJobsFit;
+    const st = Fit ? Fit.shopSettings(job) : {};
     const assemblies = resolveAssemblies(job);
+    assemblies.forEach(a => { a._job = job; if (Fit) { const s = Fit.resolveStyle(job, a); if (a.kind === 'furniture') a.material = (a.materials && a.materials.fronts) || (job.materials && job.materials.fronts) || a.material; } });
+    const plan = Fit ? Fit.applyFit(job, assemblies, st) : { targets: {}, warnings: [] };
     const parts3d = [];
     const partsList = [];
     const hardware = [];
@@ -374,8 +436,13 @@
     const drawerOrders = [];
 
     assemblies.forEach(a => {
-      if (a.kind === 'furniture') generateFurniture(a, parts3d, partsList, hardware);
-      else generateCabinet(a, parts3d, partsList, hardware, doorFronts, drawerOrders);
+      if (a.kind === 'filler') {
+        const fm = a.material || 'Hard Maple';
+        parts3d.push({ key: a.code + ':Filler', asmId: a.id, cab: a.code, name: a.name, category: 'Face frames & legs', role: 'filler', matl: fm, pos: [a.x + a.w / 2, a.h / 2, a.d / 2 + 0], size: [a.w, a.h, a.d], explode: [0, 0, 0], joinery: '', joinNote: 'Scribe to wall' });
+        partsList.push({ key: a.code + ':Filler', asmId: a.id, cab: a.code, name: a.name, category: 'Face frames & legs', w: r3(a.w), l: r3(a.h), t: 0.75, matl: fm, qty: 1, sheetGood: false, grain: 'length', joinery: '', joinNote: 'Scribe to wall', role: 'filler' });
+      }
+      else if (a.kind === 'furniture') generateFurniture(a, parts3d, partsList, hardware);
+      else generateCabinet(a, parts3d, partsList, hardware, doorFronts, drawerOrders, st);
     });
 
     const sheetParts = partsList.filter(p => p.sheetGood);
@@ -457,7 +524,9 @@
       hardwareLines.push({ item: 'Pocket Screws, Glue & Finish', qty: 1, unit: 'lot', unitPrice: u, total: u });
     }
 
-    const materialsTotal = sheetsCost + lumberCost + hardwareCost;
+    const _fi = Fit ? finishSummary(job, assemblies, partsList, parts3d) : null;
+    const finishCost = _fi ? _fi.cost : 0;
+    const materialsTotal = sheetsCost + lumberCost + hardwareCost + finishCost;
     const laborTotal = (+pr.estHours || 0) * (+pr.laborRate || 55);
     const baseCost = materialsTotal + laborTotal;
     const suggestedPrice = Math.round((baseCost * (1 + (+pr.markupPct || 0) / 100)) / 5) * 5;
@@ -470,9 +539,28 @@
     });
     if (!isFinite(minX)) { minX = 0; maxX = 36; minY = 0; maxY = 36; minZ = 0; maxZ = 24; }
 
+    if (Fit) assemblies.forEach(a => { if (!a._style) a._style = Fit.resolveStyle(job, a); });
+    let fit = null, spaceBox = null;
+    if (Fit) {
+      fit = Fit.fitCheck(job, assemblies, parts3d, plan, st);
+      fit.warnings = plan.warnings;
+      fit.targets = plan.targets;
+      if (plan.jobSpace) {
+        const bb = Fit.measureAssembled(parts3d);
+        const sp = plan.jobSpace;
+        if (bb) {
+          const sw = sp.w || bb.w, sd = sp.d || bb.d, sh = sp.h || bb.h;
+          const x0 = bb.minX - (sw - bb.w) / 2;
+          spaceBox = { x: x0, y: Math.min(0, bb.minY), z: bb.minZ, w: sw, h: sh, d: sd, status: fit.status };
+        }
+      }
+    }
+    const finishInfo = Fit ? finishSummary(job, assemblies, partsList, parts3d) : null;
+
     return {
       assemblies,
       parts3d,
+      fit, spaceBox, shop: st, finishInfo,
       partsList,
       hardware: hardwareAgg,
       doorFronts,
@@ -481,7 +569,7 @@
       bounds: { minX, maxX, minY, maxY, minZ, maxZ, w: maxX - minX, h: maxY - minY, d: maxZ - minZ },
       pricing: {
         sheetLines, lumberLines, hardwareLines,
-        sheetsCost, lumberCost, hardwareCost,
+        sheetsCost, lumberCost, hardwareCost, finishCost,
         materialsTotal, laborTotal, baseCost, suggestedPrice,
         estHours: +pr.estHours || 0,
         laborRate: +pr.laborRate || 55,

@@ -89,9 +89,9 @@ assert.strictEqual(PRICES_AS_OF, '2026-11-06', 'PRICES_AS_OF should be snapshot 
 ok('PRICES_AS_OF updated');
 
 // --- Cache bump ---
-assert(/arpero-shop-v25/.test(sw), 'sw.js cache must be v25');
+assert(/arpero-shop-v28/.test(sw), 'sw.js cache must be v28');
 assert(!/arpero-shop-v24/.test(sw), 'old v24 cache name must be gone');
-ok('PWA cache bumped to arpero-shop-v25');
+ok('PWA cache bumped to arpero-shop-v28');
 
 // --- History / storage safety: quote items store name+price values; keys unchanged ---
 assert(/const K='arperoShop1'/.test(html), 'localStorage key arperoShop1 must stay');
@@ -116,4 +116,4 @@ if (process.exitCode) {
   process.exit(1);
 }
 console.log('\nAll catalog tests passed.');
-console.log(JSON.stringify({ families: families.size, rows: PRODUCTS.length, pricesAsOf: PRICES_AS_OF, cache: 'arpero-shop-v25' }));
+console.log(JSON.stringify({ families: families.size, rows: PRODUCTS.length, pricesAsOf: PRICES_AS_OF, cache: 'arpero-shop-v28' }));

@@ -224,3 +224,39 @@
 nav.tabs { left: 8px !important; right: 8px !important; padding: 6px 2px !important; }
 nav.tabs button { font-size: 9.5px !important; letter-spacing: -0.02em; padding: 4px 0 !important; }
 nav.tabs .tic { width: 22px; height: 22px; }
+
+/* ---- v28 Fit-to-Space, Shop Settings, Materials ---- */
+.jf-lbl{display:block;font-size:12.5px;color:rgba(255,255,255,.82);min-width:0}
+.jf-lbl input,.jf-lbl select{display:block;width:100%;margin-top:3px;padding:9px 10px;font-size:16px!important}
+.jf-lbl input[type=color]{height:46px;padding:4px}
+.jf-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.jf-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.jf-fit{margin-top:10px;border-radius:14px;padding:10px;border:1.5px solid rgba(255,255,255,.25);background:rgba(0,0,0,.22)}
+.jf-fit.jf-ok{border-color:rgba(120,220,150,.8)} .jf-fit.jf-tight{border-color:rgba(255,200,90,.85)} .jf-fit.jf-over{border-color:rgba(255,110,95,.9)}
+.jf-fit .top span{font-weight:700;font-size:13.5px}
+.jf-tbl{min-width:0!important;font-size:12px}
+.jf-tbl th,.jf-tbl td{padding:6px 4px;white-space:nowrap}
+.jf-row-over td{color:#ff9a8a!important} .jf-row-tight td{color:#ffd98a!important}
+.jf-lock{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.jf-mini{padding:10px 12px;font-size:14px}
+.jf-mini.jf-ok{border-color:rgba(120,220,150,.8)!important} .jf-mini.jf-tight{border-color:rgba(255,200,90,.85)!important} .jf-mini.jf-over{border-color:rgba(255,110,95,.9)!important}
+.jf-sw-title{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#ffd27a;margin:6px 0 4px}
+.jf-sws{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.jf-sw{position:relative;min-height:58px!important;border-radius:12px!important;border:2px solid rgba(255,255,255,.35)!important;padding:0!important;overflow:hidden}
+.jf-sw.on{border-color:#ffd27a!important;box-shadow:0 0 0 3px rgba(255,210,122,.55)}
+.jf-sw span{position:absolute;left:0;right:0;bottom:0;font-size:10.5px;font-weight:700;line-height:1.15;padding:3px 2px;background:rgba(0,0,0,.55);color:#fff!important;text-align:center}
+.jf-custom{display:grid;grid-template-columns:1fr 1.4fr auto;gap:8px;align-items:end;margin-top:8px}
+.jf-chip{display:inline-block;width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.6);margin-left:auto;margin-right:8px}
+.jf-info{border-bottom:1px solid rgba(255,255,255,.12)}
+.jf-info summary{display:flex;justify-content:space-between;gap:8px;padding:9px 0!important;font-size:14.5px!important;cursor:pointer}
+.jf-info div{font-size:13px;line-height:1.45;padding:1px 0}
+.jf-info>div{padding-bottom:8px}
+.jf-cost{color:#ffd27a;font-weight:800}
+.jf-h4{margin:12px 0 4px;font-size:14px;color:#ffd27a}
+.j-cnc-ctrl{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+.j-cnc-ctrl select{width:100%;text-overflow:clip}
+@media (max-width:430px){.j-cnc-ctrl{grid-template-columns:1fr}}
+.j-tb{border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:6px 9px;font-size:12px;line-height:1.4;margin-bottom:8px}
+#vJ select,#jBuildDlg select{background-color:rgba(20,20,20,.55)!important;color:#fff!important;-webkit-text-fill-color:#fff}
+#vJ select option,#jBuildDlg select option{color:#111;-webkit-text-fill-color:#111;background:#fff}
+#vJ select,#jBuildDlg select{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' stroke='white' stroke-width='2' fill='none'/></svg>")!important;background-repeat:no-repeat!important;background-position:right 12px center!important;padding-right:32px!important}

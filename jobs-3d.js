@@ -12,6 +12,7 @@
       showFronts: true,
       showBacks: true,
       showDims: false,
+      showSpace: true,
       measureMode: false,
       measurePts: [],
       explode: 0,
@@ -77,6 +78,45 @@
       return 0xd4bb94;
     }
 
+
+    // ---- Colors / finishes: procedural wood grain texture tinted by the chosen stain, or solid paint ----
+    const texCache = {};
+    function grainTexture(hex) {
+      if (texCache[hex]) return texCache[hex];
+      try {
+        const cv = document.createElement('canvas'); cv.width = 128; cv.height = 256;
+        const g = cv.getContext('2d');
+        g.fillStyle = hex; g.fillRect(0, 0, 128, 256);
+        let seed = 7; const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+        for (let i = 0; i < 46; i++) {
+          const x = rnd() * 128, w = 0.6 + rnd() * 2.2, dark = rnd() > 0.35;
+          g.strokeStyle = dark ? 'rgba(40,22,10,' + (0.06 + rnd() * 0.16).toFixed(3) + ')' : 'rgba(255,240,215,' + (0.05 + rnd() * 0.12).toFixed(3) + ')';
+          g.lineWidth = w; g.beginPath();
+          for (let y = 0; y <= 256; y += 8) { const xx = x + Math.sin(y / 28 + i) * 2.2 + Math.sin(y / 9 + i * 2) * 0.6; if (y === 0) g.moveTo(xx, y); else g.lineTo(xx, y); }
+          g.stroke();
+        }
+        const t = new THREE.CanvasTexture(cv);
+        t.wrapS = t.wrapT = THREE.RepeatWrapping;
+        if (THREE.sRGBEncoding) t.encoding = THREE.sRGBEncoding;
+        t.repeat.set(1.2, 0.5);
+        texCache[hex] = t;
+        return t;
+      } catch (e) { return null; }
+    }
+    function appearance(p) {
+      const Fit = window.ArperoJobsFit, data = state.data;
+      const asm = data && data.assemblies ? data.assemblies.find(x => x.id === p.asmId) : null;
+      const style = asm && asm._style ? asm._style : null;
+      if (!Fit || !style) return { hex: '#' + materialColor(p).toString(16).padStart(6, '0'), wood: p.doorStyle !== 'glass' };
+      let c;
+      if (p.role === 'door' || p.role === 'drawer_front') c = Fit.resolveColor(style.doors, p.matl);
+      else if (p.role === 'face_frame' || p.role === 'filler') c = Fit.resolveColor(style.exterior, p.matl);
+      else if (p.role === 'furniture') c = Fit.resolveColor(style.exterior || style.doors, p.matl);
+      else if (p.role === 'shelf' || p.role === 'drawer_box' || p.role === 'back') c = Fit.resolveColor(style.interior, p.matl);
+      else c = Fit.resolveColor(style.exterior, p.matl); // box sides / bottoms: outside faces
+      return c;
+    }
+
     function buildScene() {
       if (!state.webglOk || !state.data) return;
       while (rootGroup.children.length) rootGroup.remove(rootGroup.children[0]);
@@ -95,14 +135,16 @@
         const isGlass = p.doorStyle === 'glass';
         const isSel = state.selectedAsmId && p.asmId === state.selectedAsmId && !state.isolatedAsmId;
 
+        const look = isGlass ? null : appearance(p);
         const mat = new THREE.MeshStandardMaterial({
-          color: materialColor(p),
-          roughness: isGlass ? 0.15 : 0.72,
+          color: isGlass ? 0x8cc8e8 : new THREE.Color(look.hex),
+          roughness: isGlass ? 0.15 : (look && !look.wood ? 0.45 : 0.72),
           metalness: isGlass ? 0.1 : 0.04,
           transparent: isGlass,
           opacity: isGlass ? 0.52 : 1.0,
           emissive: isSel ? 0x4a2f08 : 0x000000
         });
+        if (look && look.wood) { const tx = grainTexture(look.hex); if (tx) { mat.map = tx; mat.color = new THREE.Color('#ffffff'); } }
 
         const mesh = new THREE.Mesh(geo, mat);
         const ex = state.isolatedAsmId ? state.explode : 0;
@@ -123,7 +165,7 @@
           const inset = Math.min(2.25, p.size[0] * 0.22, p.size[1] * 0.22);
           const ig = new THREE.BoxGeometry(Math.max(0.5, p.size[0] - 2*inset), Math.max(0.5, p.size[1] - 2*inset), 0.1);
           const im = new THREE.MeshStandardMaterial({
-            color: p.doorStyle === 'glass' ? 0xaadfff : 0xc6a370,
+            color: p.doorStyle === 'glass' ? 0xaadfff : new THREE.Color(look ? look.hex : '#c6a370'),
             transparent: p.doorStyle === 'glass',
             opacity: p.doorStyle === 'glass' ? 0.45 : 1
           });
@@ -135,6 +177,17 @@
         rootGroup.add(mesh);
         state.meshes.push(mesh);
       });
+
+      if (state.data.spaceBox && state.showSpace !== false && !state.isolatedAsmId) {
+        const sb = state.data.spaceBox;
+        const g2 = new THREE.BoxGeometry(sb.w, sb.h, sb.d);
+        const col = sb.status === 'over' ? 0xff5a4a : sb.status === 'tight' ? 0xffc04a : 0x5ad17f;
+        const m2 = new THREE.Mesh(g2, new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.10, depthWrite: false, side: THREE.DoubleSide }));
+        m2.position.set(sb.x + sb.w / 2, sb.y + sb.h / 2, sb.z + sb.d / 2);
+        m2.userData = { space: true };
+        m2.add(new THREE.LineSegments(new THREE.EdgesGeometry(g2), new THREE.LineBasicMaterial({ color: col })));
+        rootGroup.add(m2);
+      }
 
       renderFrame();
     }
@@ -356,6 +409,7 @@
       },
       toggleFronts() { state.showFronts = !state.showFronts; buildScene(); return state.showFronts; },
       toggleBacks() { state.showBacks = !state.showBacks; buildScene(); return state.showBacks; },
+      toggleSpace() { state.showSpace = state.showSpace === false; buildScene(); return state.showSpace; },
       toggleDims() { state.showDims = !state.showDims; renderOverlay(); return state.showDims; },
       toggleMeasure() {
         state.measureMode = !state.measureMode;

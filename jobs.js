@@ -2,6 +2,7 @@
 (function(){
   const TABS = [
     { id: '3d', label: '3D MODEL' },
+    { id: 'fit', label: 'FIT & FINISH' },
     { id: 'plan', label: 'PLAN & ELEVATIONS' },
     { id: 'sec', label: 'SECTIONS' },
     { id: 'parts', label: 'PART DRAWINGS' },
@@ -195,12 +196,19 @@
     }
 
     if (UI.subTab === '3d') renderTab3D(body, job, data);
+    else if (UI.subTab === 'fit') renderTabFit(body, job, data);
     else if (UI.subTab === 'plan') renderTabPlan(body, job, data);
     else if (UI.subTab === 'sec') renderTabSections(body, job, data);
     else if (UI.subTab === 'parts') renderTabParts(body, job, data);
     else if (UI.subTab === 'lists') renderTabLists(body, job, data, pr);
     else if (UI.subTab === 'cuts') renderTabCutSheets(body, job, data);
     else if (UI.subTab === 'files') renderTabFiles(body, job, data);
+  }
+
+
+  function renderTabFit(body, job, data) {
+    const P = window.ArperoJobsPanels;
+    body.innerHTML = P.fitPanelHTML(job, data) + P.materialsHTML(job, data);
   }
 
   // ---- TAB 1: 3D MODEL ----
@@ -227,7 +235,9 @@
         '<button id="jTgBacks" class="on" onclick="ArperoJobs.tg3d(\'backs\')">Backs</button>' +
         '<button id="jTgDims" onclick="ArperoJobs.tg3d(\'dims\')">Dims</button>' +
         '<button id="jTgMeas" onclick="ArperoJobs.tg3d(\'measure\')">Measure</button>' +
+        (data.spaceBox ? '<button id="jTgSpace" class="on" onclick="ArperoJobs.tg3d(\'space\')">Space box</button>' : '') +
       '</div>' +
+      (data.fit && data.fit.hasSpace ? '<div class="card jf-mini jf-' + data.fit.status + '" onclick="ArperoJobs.setSubTab(\'fit\')" style="cursor:pointer"><b>FIT CHECK</b> ' + (data.fit.status === 'ok' ? '✅ Fits within clearance' : data.fit.status === 'tight' ? '⚠️ Fits, tighter than clearance' : '❌ Does not fit') + ' <span class="sub">· tap for details ›</span></div>' : '<div class="card jf-mini" onclick="ArperoJobs.setSubTab(\'fit\')" style="cursor:pointer">📐 <b>Fit to Space</b> <span class="sub">· enter the available space ›</span></div>') +
 
       '<div class="j-explode-box" id="jExplodeBox" style="display:none">' +
         '<label><span>EXPLODE JOINERY VIEW</span><span id="jExplodePct">0%</span></label>' +
@@ -293,10 +303,19 @@
     });
   }
 
+  function titleBlockHTML(job, data) {
+    if (!window.ArperoJobsPanels) return '';
+    const mat = window.ArperoJobsPanels.finishTitleText(data);
+    const fitRow = data.fit && data.fit.hasSpace ? data.fit.rows.filter(r => r.label === 'Whole job').map(r => r.dim.toUpperCase() + ' ' + F(r.space) + ' → ' + F(r.assembled)).join(' · ') : '';
+    return '<div class="j-tb"><div><b>' + esc(job.name) + '</b>' + (job.client ? ' · ' + esc(job.client) : '') + ' · Arpero Woodworks</div>' +
+      (mat ? '<div><b>Materials/Finish:</b> ' + esc(mat) + '</div>' : '') +
+      (fitRow ? '<div><b>Fit to space</b> (space → assembled): ' + fitRow + ' ' + (data.fit.status === 'ok' ? '✅' : data.fit.status === 'tight' ? '⚠️' : '❌') + '</div>' : '') + '</div>';
+  }
+
   // ---- TAB 2: PLAN & ELEVATIONS ----
   function renderTabPlan(body, job, data) {
     const D = window.ArperoJobsDrawings;
-    body.innerHTML =
+    body.innerHTML = titleBlockHTML(job, data) +
       '<div class="j-sheet">' +
         '<div class="j-sheet-title">PLAN VIEW (TOP) <span>' + esc(job.name) + ' · All dims in inches</span></div>' +
         D.renderPlanSVG(job, data) +
@@ -325,7 +344,7 @@
         D.renderCabinetSectionSVG(a) +
       '</div>';
     });
-    body.innerHTML = html;
+    body.innerHTML = titleBlockHTML(job, data) + html;
   }
 
   // ---- TAB 4: PART DRAWINGS ----
@@ -347,7 +366,7 @@
         D.renderPartDrawingSVG(p) +
       '</div>';
     });
-    body.innerHTML = html;
+    body.innerHTML = titleBlockHTML(job, data) + html;
   }
 
   // ---- TAB 5: LISTS ----
@@ -427,6 +446,12 @@
       else data.pricing.lumberLines.forEach(l => {
         html += '<div class="le"><div><b>' + esc(l.material) + '</b><small>Solid hardwood (4/4–6/4)</small></div><b>' + l.bf + ' bd ft</b></div>';
       });
+      if (data.finishInfo) {
+        const fi = data.finishInfo;
+        html += '<h3 style="margin:14px 0 8px">Materials &amp; Finish</h3>';
+        fi.rows.forEach(r => { html += '<div class="le"><div><b>' + esc(r.code + ' · ' + r.name) + '</b><small>Box: ' + esc(r.info.box) + ' · Face frame: ' + esc(r.info.faceFrame) + ' · Fronts: ' + esc(r.info.fronts) + '</small><small>Interior: ' + esc(r.info.interior) + ' · Exterior: ' + esc(r.info.exterior) + ' · Doors: ' + esc(r.info.doors) + '</small></div></div>'; });
+        html += '<div class="le"><div><b>Finish' + (fi.product ? ': ' + esc(fi.product) : '') + '</b><small>≈ ' + fi.sqft + ' sq ft surface × ' + fi.coats + ' coats ÷ ' + fi.coverage + ' sq ft/qt</small></div><b>' + fi.quarts + ' qt</b></div>';
+      }
       html += '</div>';
     } else if (f === 'hardware') {
       html += '<div class="card"><h3 style="margin:0 0 8px">Hardware &amp; Fasteners</h3>';
@@ -447,6 +472,11 @@
           '<span style="display:flex;align-items:center;gap:6px">$<input type="number" step="0.5" inputmode="decimal" value="' + l.unitPrice + '" onchange="ArperoJobs.setLumberPrice(\'' + esc(l.material).replace(/'/g, '&#39;') + '\',this.value)">/bf = <b>' + money(l.total) + '</b></span></div>';
       });
       html += '<div class="j-price-row"><span>Hardware &amp; consumables</span><b>' + money(P.hardwareCost) + '</b></div>';
+      if (data.finishInfo) {
+        const fi = data.finishInfo;
+        html += '<div class="j-price-row"><span>Finish' + (fi.product ? ' (' + esc(fi.product) + ')' : '') + ' · ' + fi.quarts + ' qt</span><span style="display:flex;align-items:center;gap:4px">$<input type="number" step="1" inputmode="decimal" style="width:64px!important" value="' + fi.priceQt + '" onchange="ArperoJobs.setFinishPrice(\'pricePerQt\',this.value)">/qt</span></div>';
+        html += '<div class="j-price-row"><span class="sub">Coverage sq ft/qt · coats</span><span style="display:flex;align-items:center;gap:4px"><input type="number" step="5" inputmode="decimal" style="width:68px!important" value="' + fi.coverage + '" onchange="ArperoJobs.setFinishPrice(\'coverage\',this.value)"> · <input type="number" step="1" inputmode="numeric" style="width:54px!important" value="' + fi.coats + '" onchange="ArperoJobs.setFinishPrice(\'coats\',this.value)"> = <b>' + money(fi.cost) + '</b></span></div>';
+      }
       html += '<div class="j-price-row"><span><b>Materials Total</b></span><b style="color:#ffd27a">' + money(P.materialsTotal) + '</b></div>';
       html += '<div class="j-price-row"><span>Shop labor (hrs @ $/hr)</span>' +
         '<span style="display:flex;align-items:center;gap:4px"><input type="number" step="1" style="width:64px!important" value="' + P.estHours + '" onchange="ArperoJobs.setPricingField(\'estHours\',this.value)">h × $<input type="number" step="5" style="width:68px!important" value="' + P.laborRate + '" onchange="ArperoJobs.setPricingField(\'laborRate\',this.value)"></span></div>';
@@ -652,7 +682,8 @@
     const D = window.ArperoJobsDrawings;
     const N = window.ArperoJobsNesting;
 
-    let out = '<div class="box"><h2>Plan View (Top)</h2>' + D.renderPlanSVG(job, data) + '</div>' +
+    let out = (window.ArperoJobsPanels ? '<div class="box" style="font-size:12.5px"><b>Materials &amp; finish:</b> ' + esc(window.ArperoJobsPanels.finishTitleText(data)) + (data.fit && data.fit.hasSpace ? '<br><b>Fit to space:</b> ' + data.fit.rows.filter(r => r.label === 'Whole job').map(r => r.dim.toUpperCase() + ' space ' + F(r.space) + ' → assembled ' + F(r.assembled)).join(' · ') : '') + '</div>' : '') +
+      '<div class="box"><h2>Plan View (Top)</h2>' + D.renderPlanSVG(job, data) + '</div>' +
       '<div class="box"><h2>Front Elevation</h2>' + D.renderFrontElevationSVG(job, data) + '</div>' +
       '<div class="box"><h2>Side Elevation</h2>' + D.renderSideElevationSVG(job, data) + '</div>' +
       '<div class="box"><h2>Door &amp; Drawer Front Profiles</h2>' + D.renderDoorProfileSectionsSVG() + '</div>';
@@ -721,6 +752,10 @@
         '<label>Job Name<input id="jbName" required placeholder="e.g. Pantry Cabinets or Walnut Bench"></label>' +
         '<label>Client Name<input id="jbClient" placeholder="e.g. Smith Kitchen"></label>' +
         '<label>Notes (tap iPhone mic to dictate)<textarea id="jbNotes" rows="3" placeholder="Wood species, finish, joinery, site notes…"></textarea></label>' +
+        '<div class="j-asm-draft" id="jbSpaceBox"><div style="font-weight:700;font-size:14px;margin-bottom:4px">📐 Available space (optional — enter first)</div>' +
+        '<div class="sub" style="font-size:12px;margin-bottom:6px">Max Width, Height, Depth of the space. Fractions OK (35 7/16). Pieces are sized to fit inside.</div>' +
+        '<div class="j-grid3"><label>Max W<input id="jbSpW" type="text" inputmode="decimal" placeholder="54"></label><label>Max H<input id="jbSpH" type="text" inputmode="decimal" placeholder="84"></label><label>Max D<input id="jbSpD" type="text" inputmode="decimal" placeholder="24"></label></div>' +
+        '<div class="j-grid2" style="margin-top:6px"><label>Fit clearance<input id="jbSpC" type="text" inputmode="decimal" placeholder="1/8"></label><label>Scribe / filler<input id="jbSpS" type="text" inputmode="decimal" placeholder="0"></label></div></div>' +
         '<h3 style="margin:12px 0 6px">Assemblies</h3>' +
         '<div id="jbAsmList"></div>' +
         '<div class="j-asm-draft">' +
@@ -801,6 +836,84 @@
   // ---------------- PUBLIC API ----------------
   window.ArperoJobs = {
     render,
+
+    // ---- Fit to space / shop settings / materials ----
+    setSpace(scope, field, value) {
+      const job = getJob(UI.openJobId); if (!job) return;
+      job.space = job.space || {};
+      if (field === 'fitHeight') job.space.fitHeight = value;
+      else {
+        const v = window.ArperoJobsFit.parseInches(value);
+        if (value !== '' && v == null) { alert('Enter inches, e.g. 35 7/16 or 35.5'); render(); return; }
+        if (v == null) delete job.space[field]; else job.space[field] = v;
+      }
+      job.space.enabled = true;
+      job.updatedAt = Date.now();
+      if (typeof save === 'function') save(); render();
+    },
+    clearSpace() { const job = getJob(UI.openJobId); if (!job) return; delete job.space; if (typeof save === 'function') save(); render(); },
+    setAsmSpace(i, field, value) {
+      const job = getJob(UI.openJobId); if (!job || !job.assemblies[i]) return;
+      const a = job.assemblies[i]; a.space = a.space || {};
+      const v = window.ArperoJobsFit.parseInches(value);
+      if (value !== '' && v == null) { alert('Enter inches, e.g. 35 7/16'); render(); return; }
+      if (v == null) delete a.space[field]; else a.space[field] = v;
+      if (typeof save === 'function') save(); render();
+    },
+    setLockW(i, on) { const job = getJob(UI.openJobId); if (!job || !job.assemblies[i]) return; job.assemblies[i].lockW = !!on; if (typeof save === 'function') save(); render(); },
+    setShop(field, value) {
+      if (typeof S === 'undefined') return;
+      S.jobShop = S.jobShop || {};
+      if (field === 'actualThickness') S.jobShop.actualThickness = !!value;
+      else if (field === 'drawerMount') S.jobShop.drawerMount = value;
+      else { const v = window.ArperoJobsFit.parseInches(value); if (v == null || v < 0) { render(); return; } S.jobShop[field] = v; }
+      if (typeof save === 'function') save(); render();
+    },
+    setThickness(mat, value) {
+      if (typeof S === 'undefined') return;
+      S.jobShop = S.jobShop || {}; S.jobShop.thickness = S.jobShop.thickness || {};
+      const v = window.ArperoJobsFit.parseInches(value);
+      if (v == null || v <= 0) { render(); return; }
+      S.jobShop.thickness[mat] = v;
+      if (typeof save === 'function') save(); render();
+    },
+    resetShop() { if (typeof S === 'undefined') return; delete S.jobShop; if (typeof save === 'function') save(); render(); },
+    _matTarget(scope) {
+      const job = getJob(UI.openJobId); if (!job) return null;
+      if (scope === 'job') return job;
+      const i = +String(scope).replace('asm', '');
+      return job.assemblies[i] || null;
+    },
+    setMatScope(s) { window.ArperoJobs._matScope = s; render(); },
+    setMaterial(scope, key, val) {
+      const t = window.ArperoJobs._matTarget(scope); if (!t) return;
+      t.materials = t.materials || {};
+      if (!val) delete t.materials[key]; else t.materials[key] = val;
+      if (typeof save === 'function') save(); render();
+    },
+    setColor(scope, key, type, name, hex) {
+      const t = window.ArperoJobs._matTarget(scope); if (!t) return;
+      t.finish = t.finish || {};
+      if (!hex) delete t.finish[key]; else t.finish[key] = { type: type || 'stain', name: name || 'Custom', hex };
+      if (typeof save === 'function') save(); render();
+    },
+    setColorType(scope, key, type) {
+      const t = window.ArperoJobs._matTarget(scope); if (!t || !t.finish || !t.finish[key]) return;
+      t.finish[key].type = type;
+      if (typeof save === 'function') save(); render();
+    },
+    setFinishProduct(scope, val) {
+      const t = window.ArperoJobs._matTarget(scope); if (!t) return;
+      t.finish = t.finish || {};
+      if (!val) delete t.finish.product; else t.finish.product = val;
+      if (typeof save === 'function') save(); render();
+    },
+    setFinishPrice(field, val) {
+      const job = getJob(UI.openJobId); if (!job) return;
+      job.pricing = job.pricing || {}; job.pricing.finish = job.pricing.finish || {};
+      job.pricing.finish[field] = Math.max(0, +val || 0);
+      if (typeof save === 'function') save(); render();
+    },
     setSearch(v) { UI.search = v; render(); },
     openJob(id) {
       UI.openJobId = id;
@@ -836,6 +949,7 @@
       if (which === 'fronts') document.getElementById('jTgFronts').classList.toggle('on', UI.viewer.toggleFronts());
       if (which === 'backs') document.getElementById('jTgBacks').classList.toggle('on', UI.viewer.toggleBacks());
       if (which === 'dims') document.getElementById('jTgDims').classList.toggle('on', UI.viewer.toggleDims());
+      if (which === 'space') { const b = document.getElementById('jTgSpace'); if (b) b.classList.toggle('on', UI.viewer.toggleSpace()); }
       if (which === 'measure') {
         const on = UI.viewer.toggleMeasure();
         document.getElementById('jTgMeas').classList.toggle('on', on);
@@ -1015,6 +1129,10 @@
       document.getElementById('jbClient').value = job ? (job.client || '') : '';
       document.getElementById('jbNotes').value = job ? (job.notes || '') : '';
       UI.draftAssemblies = job ? JSON.parse(JSON.stringify(job.assemblies || [])) : [];
+      const sp = (job && job.space) || {};
+      const FF = v => v == null || v === '' ? '' : window.ArperoJobsFit.fmtFrac(v, false);
+      document.getElementById('jbSpW').value = FF(sp.w); document.getElementById('jbSpH').value = FF(sp.h); document.getElementById('jbSpD').value = FF(sp.d);
+      document.getElementById('jbSpC').value = sp.clearance == null ? '' : FF(sp.clearance); document.getElementById('jbSpS').value = sp.scribe == null ? '' : FF(sp.scribe);
       renderDraftAsms();
       dlg.showModal();
     },
@@ -1090,6 +1208,10 @@
       }
       const client = document.getElementById('jbClient').value.trim();
       const notes = document.getElementById('jbNotes').value.trim();
+      const PI = v => window.ArperoJobsFit.parseInches(v);
+      const spNew = {};
+      [['w', 'jbSpW'], ['h', 'jbSpH'], ['d', 'jbSpD'], ['clearance', 'jbSpC'], ['scribe', 'jbSpS']].forEach(pair => { const v = PI(document.getElementById(pair[1]).value); if (v != null) spNew[pair[0]] = v; });
+      const hasSp = spNew.w > 0 || spNew.h > 0 || spNew.d > 0;
       if (UI.editingJobId) {
         const job = getJob(UI.editingJobId);
         if (job) {
@@ -1097,6 +1219,7 @@
           job.client = client;
           job.notes = notes;
           job.assemblies = UI.draftAssemblies;
+          if (hasSp) job.space = Object.assign({}, job.space || {}, spNew); else if (!document.getElementById('jbSpW').value && !document.getElementById('jbSpH').value && !document.getElementById('jbSpD').value) delete job.space;
           job.updatedAt = Date.now();
         }
         document.getElementById('jBuildDlg').close('save');
@@ -1116,6 +1239,7 @@
           checks: {},
           assemblies: UI.draftAssemblies
         };
+        if (hasSp) newJob.space = spNew;
         S.jobs.unshift(newJob);
         document.getElementById('jBuildDlg').close('save');
         if (typeof save === 'function') save();
